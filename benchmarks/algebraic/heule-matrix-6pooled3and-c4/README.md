@@ -55,7 +55,7 @@ Compact pooled-AND (`6pooled3and`) re-encoding of `challenge4`, encoding the ope
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | `MM-22-63` | 19,548 | 180,792 | 9.25 | 3.45 | **2.68x** (Over) | 1.23 | 4.76 (6) | 27% | 48% | 48% | 0.53 | 3,645 |
 
-**Collection Phase-Transition Summary (1 instance, 4 formats: 1 CNF / 1 AIG / 1 XCNF / 1 ANF):** median $\rho_{\mathrm{crit}} = 2.68\times$ (range `2.68x–2.68x`), median $\kappa = 1.23$, regime split **0 Under / 0 Near-critical / 1 Over**, total extracted native XOR parity clauses = **3,645**, total ANF equations = **83,835**.
+**Collection Phase-Transition Summary (1 instances, 4 formats: 1 CNF / 1 AIG / 1 XCNF / 1 ANF):** median $\rho_{\mathrm{crit}} = 2.68\times$ (range `2.68x–2.68x`), median $\kappa = 1.23$, regime split **0 Under / 0 Near-critical / 1 Over**, total extracted native XOR parity clauses = **3,645**, total ANF equations = **83,835**.
 <!-- END_STRUCTURAL_ANALYSIS -->
 
 ## References

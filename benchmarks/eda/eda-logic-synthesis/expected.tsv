@@ -1,0 +1,8 @@
+synth_exact_comp2b_6gates_unsat.cnf	UNSAT
+synth_exact_comp2b_7gates_sat.cnf	SAT
+synth_exact_fa_4gates_unsat.cnf	UNSAT
+synth_exact_fa_5gates_sat.cnf	SAT
+synth_exact_sbox3_5gates_unsat.cnf	UNSAT
+synth_exact_sbox3_6gates_sat.cnf	SAT
+synth_lut4_map_alu_sat.cnf	SAT
+synth_lut4_map_alu_unsat.cnf	UNSAT

@@ -1,10 +1,10 @@
 # SAT Benchmarks
 
-A curated, **four-format** (**AIGER `.aig.xz`**, **DIMACS `.cnf.xz`**, **CryptoMiniSat `.xcnf.xz`**, and **DIMACS-ANF `.anf.xz`**) suite of **93 benchmark collections** (`benchmarks/<category>/<name>/`) spanning cryptography, number theory, algebra, geometry, circuits & hardware, combinatorics, planning, random phase transitions, automata & Busy Beaver computability, and SAT Competition archives — each with verified ground-truth verdicts, multi-solver baselines, and bespoke vector diagrams.
+A curated, **four-format** (**AIGER `.aig.xz`**, **DIMACS `.cnf.xz`**, **CryptoMiniSat `.xcnf.xz`**, and **DIMACS-ANF `.anf.xz`**) suite of **98 benchmark collections** (`benchmarks/<category>/<name>/`) spanning cryptography, number theory, algebra, geometry, circuits & hardware, electronic design automation (EDA), combinatorics, planning, random phase transitions, automata & Busy Beaver computability, and SAT Competition archives — each with verified ground-truth verdicts, multi-solver baselines, and bespoke vector diagrams.
 
-## Benchmark Collections (93 Collections)
+## Benchmark Collections (98 Collections)
 
-Browse by domain: [Cryptography (4)](#cryptography-4) · [Number-Theoretic (7)](#number-theoretic-7) · [Algebraic (20)](#algebraic-20) · [Geometric (11)](#geometric-11) · [Circuits & Hardware (13)](#circuits--hardware-13) · [Combinatorial (15)](#combinatorial-15) · [Planning & Puzzles (5)](#planning--puzzles-5) · [Random & Phase-Transition (9)](#random--phase-transition-9) · [Automata & Computability (3)](#automata--computability-3) · [Competition & Multi-Domain Suites (6)](#competition--multi-domain-suites-6)
+Browse by domain: [Cryptography (4)](#cryptography-4) · [Number-Theoretic (7)](#number-theoretic-7) · [Algebraic (20)](#algebraic-20) · [Geometric (11)](#geometric-11) · [Circuits & Hardware (13)](#circuits--hardware-13) · [Electronic Design Automation (EDA) (5)](#electronic-design-automation-eda-5) · [Combinatorial (15)](#combinatorial-15) · [Planning & Puzzles (5)](#planning--puzzles-5) · [Random & Phase-Transition (9)](#random--phase-transition-9) · [Automata & Computability (3)](#automata--computability-3) · [Competition & Multi-Domain Suites (6)](#competition--multi-domain-suites-6)
 
 ### Cryptography (4)
 
@@ -341,6 +341,43 @@ Browse by domain: [Cryptography (4)](#cryptography-4) · [Number-Theoretic (7)](
   </tr>
 </table>
 
+### Electronic Design Automation (EDA) (5)
+
+<table width="100%" cellpadding="12" cellspacing="0">
+  <tr>
+    <td width="25%" align="center" valign="top">
+      <a href="benchmarks/eda/eda-atpg-fault-analysis/README.md"><img src="benchmarks/eda/eda-atpg-fault-analysis/diagram.svg" width="230" alt="EDA Automatic Test Pattern Generation (ATPG) &amp; Redundant Fault Analysis"></a><br><br>
+      <a href="benchmarks/eda/eda-atpg-fault-analysis/README.md"><b>EDA Automatic Test Pattern Generation (ATPG) &amp; Redundant Fault Analysis</b></a><br>
+      <sub><code>eda-atpg-fault-analysis</code></sub>
+    </td>
+    <td width="25%" align="center" valign="top">
+      <a href="benchmarks/eda/eda-equivalence-checking/README.md"><img src="benchmarks/eda/eda-equivalence-checking/diagram.svg" width="230" alt="EDA Combinational &amp; Sequential Equivalence Checking Miters"></a><br><br>
+      <a href="benchmarks/eda/eda-equivalence-checking/README.md"><b>EDA Combinational &amp; Sequential Equivalence Checking Miters</b></a><br>
+      <sub><code>eda-equivalence-checking</code></sub>
+    </td>
+    <td width="25%" align="center" valign="top">
+      <a href="benchmarks/eda/eda-formal-bmc-kinduction/README.md"><img src="benchmarks/eda/eda-formal-bmc-kinduction/diagram.svg" width="230" alt="EDA Formal Verification: Bounded Model Checking &amp; k-Induction"></a><br><br>
+      <a href="benchmarks/eda/eda-formal-bmc-kinduction/README.md"><b>EDA Formal Verification: Bounded Model Checking &amp; <i>k</i>-Induction</b></a><br>
+      <sub><code>eda-formal-bmc-kinduction</code></sub>
+    </td>
+    <td width="25%" align="center" valign="top">
+      <a href="benchmarks/eda/eda-logic-synthesis/README.md"><img src="benchmarks/eda/eda-logic-synthesis/diagram.svg" width="230" alt="EDA Exact Logic Synthesis &amp; 4-LUT Technology Mapping"></a><br><br>
+      <a href="benchmarks/eda/eda-logic-synthesis/README.md"><b>EDA Exact Logic Synthesis &amp; 4-LUT Technology Mapping</b></a><br>
+      <sub><code>eda-logic-synthesis</code></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="25%" align="center" valign="top">
+      <a href="benchmarks/eda/eda-physical-design-routing/README.md"><img src="benchmarks/eda/eda-physical-design-routing/diagram.svg" width="230" alt="EDA Physical Design: Detailed Routing, Channel Routing &amp; Placement Legalization"></a><br><br>
+      <a href="benchmarks/eda/eda-physical-design-routing/README.md"><b>EDA Physical Design: Detailed Routing, Channel Routing &amp; Placement Legalization</b></a><br>
+      <sub><code>eda-physical-design-routing</code></sub>
+    </td>
+    <td width="25%" align="center" valign="top"></td>
+    <td width="25%" align="center" valign="top"></td>
+    <td width="25%" align="center" valign="top"></td>
+  </tr>
+</table>
+
 ### Combinatorial (15)
 
 <table width="100%" cellpadding="12" cellspacing="0">
@@ -592,17 +629,17 @@ Browse by domain: [Cryptography (4)](#cryptography-4) · [Number-Theoretic (7)](
 
 ## Uniform Collection Layout
 
-Every collection lives under `benchmarks/<category>/<collection>/` across 10 logical domains (89 SAT collections totaling **1,115 instances** and **4,452 compressed SAT files** across 4 formats, 2 MATA NFA collections totaling **174 `.mata.xz` files**, and 2 URI-manifest archives indexing 25 years of SAT Competition & SATLIB corpora) with **zero** benchmark files at collection root:
+Every collection lives under `benchmarks/<category>/<collection>/` across 11 logical domains (94 SAT collections totaling **1,161 instances** and **4,636 compressed SAT files** across 4 formats, 2 MATA NFA collections totaling **174 `.mata.xz` files**, and 2 URI-manifest archives indexing 25 years of SAT Competition & SATLIB corpora) with **zero** benchmark files at collection root:
 
-- **`README.md`** — Uniform 6-section page layout across all **93 / 93** collections: hero `diagram.svg` figure immediately below the title, followed by `## Provenance & Credit` (with `- **Recommended by:**` last when present), `## Problem Description`, `## Corpus & Data Sizes`, `## Benchmark Results` (Frobenius 1C, [CaDiCaL](https://github.com/arminbiere/cadical) 3.1.0, [CryptoMiniSat](https://github.com/msoos/cryptominisat) 5.18.0, [dense-solver](https://github.com/libdense/dense-solver) 0.0.4, [Kissat](https://github.com/arminbiere/kissat) 4.0.4, plus [`cake_lpr`](https://github.com/tanyongkiam/cake_lpr) / [`lrat-check`](https://github.com/marijnheule/drat-trim) certification), `## Phase-Transition & Structural Analysis` (or `## Automata Structural Analysis`), and `## References`.
-- **`diagram.svg`** + **`src/gen_diagram.py`** — Reproducible bespoke vector illustration across all **93 / 93** collections, generated directly from real benchmark instances or problem geometry.
-- **`expected.tsv`** — Top-level 2-column ground-truth verdict manifest (`<instance_without_.xz>\t<SAT|UNSAT|UNKNOWN>`, no header, sorted alphabetically by instance name) across **92 / 93** collections (**21,514 rows**: `8,652 SAT / 6,204 UNSAT / 6,658 UNKNOWN`), covering 1-to-1 every file in `*-orig/` (flat relative POSIX paths such as `sortnet_n11_d7.cnf`, `bar.aig`, `aes256_r14_k256_dual_sat.xcnf`, `ARI056_1.mata`, plus `<hash>.cnf` entries for URI-only instance corpora and complementation verdicts for MATA NFAs), programmatically validated by [`src/verify_expected.py`](src/verify_expected.py).
-- **`<orig-fmt>-orig/`** — Native original compressed files directly inside: `aig-orig/` (11 collections, 101 instances), `cnf-orig/` (77 collections, 1,004 instances), `xcnf-orig/` (1 collection, 10 instances), or `mata-orig/` (2 NFA collections, 174 automata).
+- **`README.md`** — Uniform 6-section page layout across all **98 / 98** collections: hero `diagram.svg` figure immediately below the title, followed by `## Provenance & Credit` (with `- **Recommended by:**` last when present), `## Problem Description`, `## Corpus & Data Sizes`, `## Benchmark Results` (Frobenius 1C, [CaDiCaL](https://github.com/arminbiere/cadical) 3.1.0, [CryptoMiniSat](https://github.com/msoos/cryptominisat) 5.18.0, [dense-solver](https://github.com/libdense/dense-solver) 0.0.4, [Kissat](https://github.com/arminbiere/kissat) 4.0.4, plus [`cake_lpr`](https://github.com/tanyongkiam/cake_lpr) / [`lrat-check`](https://github.com/marijnheule/drat-trim) certification), `## Phase-Transition & Structural Analysis` (or `## Automata Structural Analysis`), and `## References`.
+- **`diagram.svg`** + **`src/gen_diagram.py`** — Reproducible bespoke vector illustration across all **98 / 98** collections, generated directly from real benchmark instances or problem geometry.
+- **`expected.tsv`** — Top-level 2-column ground-truth verdict manifest (`<instance_without_.xz>\t<SAT|UNSAT|UNKNOWN>`, no header, sorted alphabetically by instance name) across **97 / 98** collections (**21,560 rows**: `8,676 SAT / 6,226 UNSAT / 6,658 UNKNOWN`), covering 1-to-1 every file in `*-orig/` (flat relative POSIX paths such as `sortnet_n11_d7.cnf`, `bar.aig`, `aes256_r14_k256_dual_sat.xcnf`, `ARI056_1.mata`, plus `<hash>.cnf` entries for URI-only instance corpora and complementation verdicts for MATA NFAs), programmatically validated by [`src/verify_expected.py`](src/verify_expected.py).
+- **`<orig-fmt>-orig/`** — Native original compressed files directly inside: `aig-orig/` (14 collections, 129 instances), `cnf-orig/` (79 collections, 1,022 instances), `xcnf-orig/` (1 collection, 10 instances), or `mata-orig/` (2 NFA collections, 174 automata).
 - **`<conv-fmt>-converted/`** — Exact lossless conversions for all remaining SAT formats directly inside (with any `> 95 MB` GitHub-limit omissions explicitly documented in `<collection>/format_exclusions.tsv` and validated by [`src/verify_expected.py`](src/verify_expected.py)):
-  - `aig-converted/` (or `aig-orig/`): **1,111 / 1,115** **Binary AIGER 1.9** (`L = 0`, `O = 1` combinational miter where `PO_0 = 1` iff SAT; `226.28 MB` total, verified via [Berkeley **ABC**](https://github.com/berkeley-abc/abc) `read_aiger` / binary AIGER 1.9 decode & witness simulation, `0` errors; 4 largest `guillochon-oeis-a067782-sortnet` files `> 95 MB` omitted per [`format_exclusions.tsv`](benchmarks/circuits-hardware/guillochon-oeis-a067782-sortnet/format_exclusions.tsv)).
-  - `cnf-converted/` (or `cnf-orig/`): **1,115 / 1,115** **DIMACS `.cnf.xz`** (`457.93 MB` total).
-  - `xcnf-converted/` (or `xcnf-orig/`): **1,115 / 1,115** **[CryptoMiniSat](https://github.com/msoos/cryptominisat) `.xcnf.xz`** (`407.51 MB` total, with complete $2^{k-1}$-clause XOR parity blocks collapsed losslessly to native `x l1 ... lk 0` lines).
-  - `anf-converted/`: **1,111 / 1,115** **DIMACS-ANF `.anf.xz`** (`405.17 MB` total, linear-size degree-$\le 2$ from `aig-orig/` and degree-$\le 3$ from `xcnf-orig/` / `xcnf-converted/`, generated via [`src/to_anf.py`](src/to_anf.py); same 4 `> 95 MB` `guillochon-oeis-a067782-sortnet` files omitted per [`format_exclusions.tsv`](benchmarks/circuits-hardware/guillochon-oeis-a067782-sortnet/format_exclusions.tsv)).
+  - `aig-converted/` (or `aig-orig/`): **1,157 / 1,161** **Binary AIGER 1.9** (`L = 0`, `O = 1` combinational miter where `PO_0 = 1` iff SAT; `231.42 MB` total, verified via [Berkeley **ABC**](https://github.com/berkeley-abc/abc) `read_aiger` / binary AIGER 1.9 decode & witness simulation, `0` errors; 4 largest `guillochon-oeis-a067782-sortnet` files `> 95 MB` omitted per [`format_exclusions.tsv`](benchmarks/circuits-hardware/guillochon-oeis-a067782-sortnet/format_exclusions.tsv)).
+  - `cnf-converted/` (or `cnf-orig/`): **1,161 / 1,161** **DIMACS `.cnf.xz`** (`461.10 MB` total).
+  - `xcnf-converted/` (or `xcnf-orig/`): **1,161 / 1,161** **[CryptoMiniSat](https://github.com/msoos/cryptominisat) `.xcnf.xz`** (`410.64 MB` total, with complete $2^{k-1}$-clause XOR parity blocks collapsed losslessly to native `x l1 ... lk 0` lines).
+  - `anf-converted/`: **1,157 / 1,161** **DIMACS-ANF `.anf.xz`** (`416.64 MB` total, linear-size degree-$\le 2$ from `aig-orig/` and degree-$\le 3$ from `xcnf-orig/` / `xcnf-converted/`, generated via [`src/to_anf.py`](src/to_anf.py); same 4 `> 95 MB` `guillochon-oeis-a067782-sortnet` files omitted per [`format_exclusions.tsv`](benchmarks/circuits-hardware/guillochon-oeis-a067782-sortnet/format_exclusions.tsv)).
 - **`src/`** — Standalone generator, exporter, fetcher, diagram, or converter source code (alongside repository-wide [`src/run_benchmarks.py`](src/run_benchmarks.py) + [`src/BENCHMARK_RUNNER.md`](src/BENCHMARK_RUNNER.md) for offline multi-solver compilation & parallel core-pinned benchmarking, [`src/to_anf.py`](src/to_anf.py), [`src/analyze_benchmarks.py`](src/analyze_benchmarks.py), and [`src/verify_expected.py`](src/verify_expected.py)).
 
 ## Highlighted Solver Summary
@@ -672,6 +709,8 @@ Every collection lives under `benchmarks/<category>/<collection>/` across 10 log
 | | **PAR-2** | **4.0 ms**<br>*(fastest)* | 20,421 ms<br>*(5,058x slower)* | 20,495 ms<br>*(5,077x slower)* | 7.4 ms<br>*(1.83x slower)* | 20,399 ms<br>*(5,053x slower)* |
 | [**dense-solver Synthetic — PHP**](benchmarks/combinatorial/dense-solver-synthetic-php/README.md) (17, 5 s) | **Solved** | **17 / 17**<br>*(highest)* | 13 / 17<br>*(-4 worse)* | 13 / 17<br>*(-4 worse)* | **17 / 17**<br>*(highest)* | 13 / 17<br>*(-4 worse)* |
 | | **PAR-2** | **17.1 ms**<br>*(fastest)* | 40,653 ms<br>*(2,383x slower)* | 41,142 ms<br>*(2,411x slower)* | 38.2 ms<br>*(2.24x slower)* | 40,202 ms<br>*(2,356x slower)* |
+| **EDA 5-Suite Pack** ([ATPG](benchmarks/eda/eda-atpg-fault-analysis/README.md), [CEC/SEC](benchmarks/eda/eda-equivalence-checking/README.md), [BMC/$k$-Ind](benchmarks/eda/eda-formal-bmc-kinduction/README.md), [Synth](benchmarks/eda/eda-logic-synthesis/README.md), [PD](benchmarks/eda/eda-physical-design-routing/README.md); 46, 60 s) | **Solved** | **45 / 46**<br>*(highest)* | 44 / 46<br>*(-1 worse)* | 44 / 46<br>*(-1 worse)* | 44 / 46<br>*(-1 worse)* | 44 / 46<br>*(-1 worse)* |
+| | **PAR-2** | **123.21 s**<br>*(fastest)* | 247.89 s<br>*(2.01x slower)* | 261.45 s<br>*(2.12x slower)* | 262.80 s<br>*(2.13x slower)* | 247.74 s<br>*(2.01x slower)* |
 | [**`@fede_intern` 12-CNF Challenge**](benchmarks/competition-suites/fede-intern-challenge/README.md) (12, 60 s / 300 s) | **Solved (60 s)** | **10 / 12**<br>*(highest)* | 3 / 12<br>*(-7 worse)* | 0 / 12<br>*(-10 worse)* | 0 / 12<br>*(-10 worse)* | 3 / 12<br>*(-7 worse)* |
 | | **PAR-2 (60 s)** | **286.67 s**<br>*(fastest)* | 1,120.20 s<br>*(3.91x slower)* | 1,440.00 s<br>*(5.02x slower)* | 1,440.00 s<br>*(5.02x slower)* | 1,117.65 s<br>*(3.90x slower)* |
 | | **Solved (300 s)** | **10 / 12**<br>*(highest)* | 4 / 12<br>*(-6 worse)* | — | — | 4 / 12<br>*(-6 worse)* |
@@ -788,7 +827,7 @@ Every collection lives under `benchmarks/<category>/<collection>/` across 10 log
 <!-- BEGIN_STRUCTURAL_ANALYSIS -->
 ## Cross-Collection Phase-Transition & Structural Profile
 
-*Auto-generated across all **88 SAT collections (1,097 instances)** by [`src/analyze_benchmarks.py`](src/analyze_benchmarks.py) (with the curated 14-instance SC 2023–2024 slice also detailed in [`benchmarks/competition-suites/sat-competition-2002-2026-uris/README.md`](benchmarks/competition-suites/sat-competition-2002-2026-uris/README.md)). Each row summarizes where the collection sits relative to the clause-length-weighted critical threshold $\rho_{\mathrm{crit}} = \frac{1}{n}\sum_k m_k / \alpha_c(k)$ (`Under` $<0.90\times$, `Near-crit` $0.90\text{--}1.10\times$, `Over` $>1.10\times$), Gent–Walsh constrainedness $\kappa$, clause geometry ($\bar{k}$, `%Bin`, `%Horn`), variable-degree skew (`Deg CV`), extracted XOR parity blocks, and total ANF equations.*
+*Auto-generated across all **1,161 committed SAT instances** spanning **94 SAT collections** (all four formats: 1,161 `.cnf.xz`, 1,157 `.aig.xz`, 1,161 `.xcnf.xz`, 1,157 `.anf.xz` = **4,636** compressed files) by [`src/analyze_benchmarks.py`](src/analyze_benchmarks.py). Each row summarizes where the collection sits relative to the clause-length-weighted critical threshold $\rho_{\mathrm{crit}} = \frac{1}{n}\sum_k m_k / \alpha_c(k)$ (`Under` $<0.90\times$, `Near-crit` $0.90\text{--}1.10\times$, `Over` $>1.10\times$), Gent–Walsh constrainedness $\kappa$, clause geometry ($\bar{k}$, `%Bin`, `%Horn`), variable-degree skew (`Deg CV`), extracted XOR parity blocks, and total ANF equations.*
 
 | Collection | Inst | Med $\alpha$ | Med $\alpha_c^{\mathrm{eff}}$ | Med $\rho_{\mathrm{crit}}$ [Min–Max] | Regime Split (U/N/O) | Med $\kappa$ | Med $\bar{k}$ | Bin% | Horn% | Deg CV | XORs | ANF Eqs |
 |---|---:|---:|---:|---:|:---:|---:|---:|---:|---:|---:|---:|---:|
@@ -798,29 +837,35 @@ Every collection lives under `benchmarks/<category>/<collection>/` across 10 log
 | [`aloul-difp-w/`](benchmarks/number-theoretic/aloul-difp-w/README.md) | 15 | 5.95 | 4.37 | **1.36x** [1.36x–1.36x] | 0 / 0 / 15 | 0.97 | 3.42 | 8% | 56% | 4.23 | 9,085 | 97,350 |
 | [`aloul-fpga-sb-sat/`](benchmarks/circuits-hardware/aloul-fpga-sb-sat/README.md) | 11 | 4.56 | 1.18 | **3.85x** [3.03x–4.60x] | 0 / 0 / 11 | 1.61 | 2.70 | 84% | 84% | 0.15 | 0 | 14,184 |
 | [`aloul-fpga-sb-uns/`](benchmarks/circuits-hardware/aloul-fpga-sb-uns/README.md) | 10 | 6.35 | 1.01 | **6.25x** [5.00x–9.50x] | 0 / 0 / 10 | 2.59 | 2.13 | 99% | 99% | 0.00 | 0 | 24,008 |
-| [`brewbaker-golomb-rulers/`](benchmarks/number-theoretic/brewbaker-golomb-rulers/README.md) | 12 | 2.92 | 1.21 | **2.41x** [2.29x–2.47x] | 0 / 0 / 12 | 1.07 | 2.23 | 78% | 90% | 1.59 | 0 | 58,746 |
-| [`brewbaker-select-networks/`](benchmarks/circuits-hardware/brewbaker-select-networks/README.md) | 12 | 7.45 | 3.69 | **2.02x** [0.54x–3.55x] | 5 / 0 / 7 | 1.32 | 3.63 | 12% | 71% | 1.35 | 0 | 1,946,861 |
+| [`brewbaker-golomb-rulers/`](benchmarks/number-theoretic/brewbaker-golomb-rulers/README.md) | 12 | 2.92 | 1.21 | **2.41x** [2.29x–2.47x] | 0 / 0 / 12 | 1.07 | 2.23 | 77% | 89% | 1.60 | 0 | 58,746 |
+| [`brewbaker-select-networks/`](benchmarks/circuits-hardware/brewbaker-select-networks/README.md) | 12 | 7.45 | 3.69 | **2.02x** [0.54x–3.55x] | 5 / 0 / 7 | 1.32 | 3.63 | 12% | 71% | 1.36 | 0 | 1,946,861 |
 | [`brewbaker-sha256-cec/`](benchmarks/circuits-hardware/brewbaker-sha256-cec/README.md) | 13 | 3.21 | 1.64 | **1.96x** [1.68x–1.98x] | 0 / 0 / 13 | 0.97 | 2.51 | 49% | 71% | 0.66 | 287,298 | 2,444,424 |
-| [`brewbaker-sort-networks/`](benchmarks/circuits-hardware/brewbaker-sort-networks/README.md) | 8 | 13.37 | 4.70 | **2.84x** [2.16x–3.66x] | 0 / 0 / 8 | 2.13 | 3.65 | 5% | 74% | 1.60 | 0 | 1,181,300 |
-| [`brewbaker-tensor-cross/`](benchmarks/algebraic/brewbaker-tensor-cross/README.md) | 8 | 3.85 | 2.15 | **1.76x** [1.59x–2.36x] | 0 / 0 / 8 | 1.00 | 2.73 | 31% | 94% | 0.46 | 189 | 42,479 |
-| [`brewbaker-tensor-dot/`](benchmarks/algebraic/brewbaker-tensor-dot/README.md) | 10 | 3.94 | 2.13 | **1.71x** [1.67x–2.35x] | 0 / 0 / 10 | 1.00 | 2.73 | 31% | 92% | 0.77 | 499 | 31,876 |
-| [`brewbaker-tensor-matmul/`](benchmarks/algebraic/brewbaker-tensor-matmul/README.md) | 10 | 3.29 | 2.01 | **1.64x** [1.56x–2.40x] | 0 / 0 / 10 | 0.91 | 2.65 | 32% | 68% | 0.66 | 4,960 | 72,526 |
+| [`brewbaker-sort-networks/`](benchmarks/circuits-hardware/brewbaker-sort-networks/README.md) | 8 | 13.37 | 4.70 | **2.84x** [2.16x–3.66x] | 0 / 0 / 8 | 2.13 | 3.65 | 5% | 74% | 1.59 | 0 | 1,181,300 |
+| [`brewbaker-tensor-cross/`](benchmarks/algebraic/brewbaker-tensor-cross/README.md) | 8 | 3.85 | 2.15 | **1.76x** [1.59x–2.36x] | 0 / 0 / 8 | 1.00 | 2.73 | 31% | 93% | 0.46 | 189 | 42,479 |
+| [`brewbaker-tensor-dot/`](benchmarks/algebraic/brewbaker-tensor-dot/README.md) | 10 | 3.94 | 2.13 | **1.71x** [1.67x–2.35x] | 0 / 0 / 10 | 1.00 | 2.73 | 31% | 92% | 0.76 | 499 | 31,876 |
+| [`brewbaker-tensor-matmul/`](benchmarks/algebraic/brewbaker-tensor-matmul/README.md) | 10 | 3.30 | 2.01 | **1.64x** [1.56x–2.40x] | 0 / 0 / 10 | 0.91 | 2.64 | 33% | 68% | 0.66 | 4,960 | 72,526 |
+| [`busy-beaver-sat/`](benchmarks/automata-computability/busy-beaver-sat/README.md) | 18 | 6.82 | 2.25 | **3.46x** [1.42x–8.81x] | 0 / 0 / 18 | 1.85 | 2.75 | 27% | 99% | 1.38 | 0 | 6,593,267 |
 | [`cec-arithmetic-miters/`](benchmarks/circuits-hardware/cec-arithmetic-miters/README.md) | 5 | 5.20 | 3.69 | **1.36x** [1.36x–1.64x] | 0 / 0 / 5 | 0.91 | 3.30 | 12% | 56% | 0.35 | 831 | 3,819 |
 | [`coupled-linear-nonlinear/`](benchmarks/algebraic/coupled-linear-nonlinear/README.md) | 4 | 4.08 | 3.48 | **1.18x** [1.14x–1.22x] | 0 / 0 / 4 | 0.99 | 3.11 | 3% | 49% | 0.86 | 1,987 | 2,546 |
-| [`davies-rectangle-free-27/`](benchmarks/geometric/davies-rectangle-free-27/README.md) | 2 | 203.64 | 3.23 | **63.1x** [63.1x–63.1x] | 0 / 0 / 2 | 42.57 | 2.98 | 11% | 100% | 0.24 | 0 | 2,340,047 |
+| [`davies-rectangle-free-27/`](benchmarks/geometric/davies-rectangle-free-27/README.md) | 2 | 203.6 | 3.23 | **63.1x** [63.1x–63.1x] | 0 / 0 / 2 | 42.57 | 2.98 | 11% | 100% | 0.24 | 0 | 2,340,047 |
 | [`dense-solver-public/`](benchmarks/competition-suites/dense-solver-public/README.md) | 30 | 4.36 | 1.25 | **2.96x** [0.48x–14.5x] | 2 / 9 / 19 | 1.25 | 2.32 | 74% | 72% | 0.23 | 323 | 24,963 |
 | [`dense-solver-synthetic-chessboard/`](benchmarks/geometric/dense-solver-synthetic-chessboard/README.md) | 3 | 3.34 | 1.16 | **2.89x** [2.84x–2.97x] | 0 / 0 / 3 | 1.23 | 2.28 | 84% | 84% | 0.10 | 0 | 10,420 |
 | [`dense-solver-synthetic-php/`](benchmarks/combinatorial/dense-solver-synthetic-php/README.md) | 17 | 1.66 | 1.05 | **1.46x** [0.55x–32.0x] | 2 / 3 / 12 | 0.61 | 2.29 | 95% | 97% | 0.20 | 0 | 177,838 |
+| [`eda-atpg-fault-analysis/`](benchmarks/eda/eda-atpg-fault-analysis/README.md) | 10 | 2.71 | 1.34 | **2.02x** [1.83x–2.17x] | 0 / 0 / 10 | 0.93 | 2.33 | 67% | 76% | 0.50 | 214 | 2,067 |
+| [`eda-equivalence-checking/`](benchmarks/eda/eda-equivalence-checking/README.md) | 10 | 2.94 | 1.34 | **2.19x** [1.97x–2.21x] | 0 / 0 / 10 | 1.00 | 2.33 | 67% | 75% | 0.65 | 944 | 13,471 |
+| [`eda-formal-bmc-kinduction/`](benchmarks/eda/eda-formal-bmc-kinduction/README.md) | 8 | 2.94 | 1.34 | **2.19x** [2.19x–2.19x] | 0 / 0 / 8 | 1.00 | 2.33 | 67% | 72% | 1.11 | 1,118 | 32,466 |
+| [`eda-logic-synthesis/`](benchmarks/eda/eda-logic-synthesis/README.md) | 8 | 18.61 | 2.43 | **7.66x** [3.51x–18.0x] | 0 / 0 / 8 | 3.82 | 3.41 | 34% | 72% | 0.65 | 0 | 79,516 |
+| [`eda-physical-design-routing/`](benchmarks/eda/eda-physical-design-routing/README.md) | 10 | 4.70 | 1.24 | **4.15x** [1.64x–75.4x] | 0 / 0 / 10 | 1.78 | 2.27 | 79% | 95% | 0.72 | 0 | 142,324 |
 | [`f2-frobenius-circulants/`](benchmarks/algebraic/f2-frobenius-circulants/README.md) | 6 | 4.50 | 4.98 | **0.90x** [0.90x–0.91x] | 0 / 6 / 0 | 0.87 | 3.67 | 0% | 56% | 0.45 | 8,000 | 6,720 |
 | [`fede-intern-challenge/`](benchmarks/competition-suites/fede-intern-challenge/README.md) | 12 | 4.26 | 4.27 | **1.00x** [0.92x–8.19x] | 0 / 8 / 4 | 0.82 | 3.00 | 0% | 50% | 0.28 | 7,550 | 413,044 |
-| [`guillochon-oeis-a067782-sortnet/`](benchmarks/circuits-hardware/guillochon-oeis-a067782-sortnet/README.md) | 10 | 21.27 | 3.75 | **5.67x** [4.29x–6.08x] | 0 / 0 / 10 | 3.94 | 3.18 | 9% | 96% | 8.75 | 0 | 39,380,276 |
+| [`guillochon-oeis-a067782-sortnet/`](benchmarks/circuits-hardware/guillochon-oeis-a067782-sortnet/README.md) | 10 | 21.27 | 3.75 | **5.67x** [4.29x–6.08x] | 0 / 0 / 10 | 3.94 | 3.18 | 9% | 96% | 8.74 | 0 | 39,380,276 |
 | [`guillochon-oeis-a171081-vdw/`](benchmarks/number-theoretic/guillochon-oeis-a171081-vdw/README.md) | 22 | 61.15 | 4.84 | **12.6x** [5.51x–22.7x] | 0 / 0 / 22 | 10.38 | 4.43 | 0% | 88% | 0.26 | 0 | 897,761 |
-| [`guillochon-oeis-a250000-queens/`](benchmarks/geometric/guillochon-oeis-a250000-queens/README.md) | 20 | 2.10 | 1.56 | **1.35x** [1.32x–1.39x] | 0 / 0 / 20 | 0.66 | 2.47 | 53% | 53% | 3.54 | 0 | 6,284,278 |
-| [`guillochon-oeis-a350304-zarankiewicz/`](benchmarks/combinatorial/guillochon-oeis-a350304-zarankiewicz/README.md) | 20 | 9.96 | 7.98 | **1.25x** [1.23x–1.26x] | 0 / 0 / 20 | 0.63 | 7.69 | 10% | 90% | 9.41 | 0 | 31,936,933 |
+| [`guillochon-oeis-a250000-queens/`](benchmarks/geometric/guillochon-oeis-a250000-queens/README.md) | 20 | 2.10 | 1.56 | **1.35x** [1.32x–1.39x] | 0 / 0 / 20 | 0.66 | 2.47 | 53% | 53% | 3.53 | 0 | 6,284,278 |
+| [`guillochon-oeis-a350304-zarankiewicz/`](benchmarks/combinatorial/guillochon-oeis-a350304-zarankiewicz/README.md) | 20 | 9.96 | 7.97 | **1.25x** [1.23x–1.26x] | 0 / 0 / 20 | 0.63 | 7.69 | 10% | 90% | 9.41 | 0 | 31,936,933 |
 | [`guillochon-oeis-grid-sq-any/`](benchmarks/geometric/guillochon-oeis-grid-sq-any/README.md) | 8 | 2.13 | 1.69 | **1.26x** [1.26x–1.27x] | 0 / 0 / 8 | 0.63 | 2.59 | 47% | 55% | 1.90 | 0 | 81,364 |
-| [`guillochon-oeis-grid-sq-axis/`](benchmarks/geometric/guillochon-oeis-grid-sq-axis/README.md) | 8 | 2.04 | 1.63 | **1.25x** [1.24x–1.25x] | 0 / 0 / 8 | 0.62 | 2.53 | 50% | 52% | 1.81 | 0 | 178,940 |
-| [`guillochon-oeis-grid-tri-any/`](benchmarks/geometric/guillochon-oeis-grid-tri-any/README.md) | 8 | 2.21 | 1.71 | **1.29x** [1.29x–1.30x] | 0 / 0 / 8 | 0.66 | 2.54 | 45% | 56% | 2.62 | 0 | 165,008 |
-| [`guillochon-oeis-grid-tri-axis/`](benchmarks/geometric/guillochon-oeis-grid-tri-axis/README.md) | 8 | 2.08 | 1.64 | **1.26x** [1.26x–1.27x] | 0 / 0 / 8 | 0.63 | 2.51 | 48% | 53% | 1.92 | 0 | 127,610 |
+| [`guillochon-oeis-grid-sq-axis/`](benchmarks/geometric/guillochon-oeis-grid-sq-axis/README.md) | 8 | 2.03 | 1.63 | **1.25x** [1.24x–1.25x] | 0 / 0 / 8 | 0.62 | 2.53 | 50% | 52% | 1.81 | 0 | 178,940 |
+| [`guillochon-oeis-grid-tri-any/`](benchmarks/geometric/guillochon-oeis-grid-tri-any/README.md) | 8 | 2.21 | 1.71 | **1.29x** [1.29x–1.30x] | 0 / 0 / 8 | 0.66 | 2.54 | 45% | 56% | 2.63 | 0 | 165,008 |
+| [`guillochon-oeis-grid-tri-axis/`](benchmarks/geometric/guillochon-oeis-grid-tri-axis/README.md) | 8 | 2.07 | 1.64 | **1.26x** [1.26x–1.27x] | 0 / 0 / 8 | 0.63 | 2.51 | 48% | 53% | 1.92 | 0 | 127,610 |
 | [`guillochon-oeis-grid-tri-up/`](benchmarks/geometric/guillochon-oeis-grid-tri-up/README.md) | 8 | 2.05 | 1.62 | **1.26x** [1.26x–1.27x] | 0 / 0 / 8 | 0.63 | 2.50 | 49% | 53% | 1.54 | 0 | 67,526 |
 | [`hamd-hamiltonian-cycle/`](benchmarks/combinatorial/hamd-hamiltonian-cycle/README.md) | 22 | 2.64 | 2.60 | **0.99x** [0.75x–1.31x] | 6 / 7 / 9 | 0.54 | 3.19 | 28% | 73% | 0.71 | 0 | 298,001 |
 | [`hard-spn/`](benchmarks/cryptography/hard-spn/README.md) | 4 | 5.67 | 5.31 | **1.07x** [1.06x–1.11x] | 0 / 3 / 1 | 0.92 | 3.60 | 2% | 51% | 1.27 | 1,328 | 1,825 |
@@ -837,11 +882,11 @@ Every collection lives under `benchmarks/<category>/<collection>/` across 10 log
 | [`knights-tour-obstacles/`](benchmarks/geometric/knights-tour-obstacles/README.md) | 10 | 2.77 | 2.87 | **0.97x** [0.96x–1.04x] | 0 / 10 / 0 | 0.54 | 3.29 | 24% | 74% | 1.05 | 0 | 356,221 |
 | [`mod-circuit-sat/`](benchmarks/circuits-hardware/mod-circuit-sat/README.md) | 11 | 20.07 | 2.70 | **7.52x** [3.24x–14.2x] | 0 / 0 / 11 | 4.03 | 3.41 | 27% | 73% | 1.10 | 0 | 987,859 |
 | [`picat-costas-arrays/`](benchmarks/combinatorial/picat-costas-arrays/README.md) | 9 | 14.56 | 2.57 | **5.24x** [4.92x–5.95x] | 0 / 0 / 9 | 2.30 | 4.87 | 37% | 44% | 2.22 | 0 | 1,699,572 |
-| [`picat-golomb-rulers/`](benchmarks/number-theoretic/picat-golomb-rulers/README.md) | 10 | 7.45 | 1.21 | **6.30x** [5.70x–8.33x] | 0 / 0 / 10 | 2.65 | 2.62 | 82% | 86% | 1.54 | 0 | 189,424 |
-| [`picat-mapf/`](benchmarks/planning-puzzles/picat-mapf/README.md) | 8 | 5.00 | 1.17 | **4.30x** [2.86x–4.48x] | 0 / 0 / 8 | 1.81 | 2.58 | 84% | 84% | 0.22 | 0 | 2,234,843 |
+| [`picat-golomb-rulers/`](benchmarks/number-theoretic/picat-golomb-rulers/README.md) | 10 | 7.45 | 1.21 | **6.30x** [5.70x–8.33x] | 0 / 0 / 10 | 2.65 | 2.63 | 82% | 86% | 1.54 | 0 | 189,424 |
+| [`picat-mapf/`](benchmarks/planning-puzzles/picat-mapf/README.md) | 8 | 5.00 | 1.17 | **4.30x** [2.86x–4.48x] | 0 / 0 / 8 | 1.81 | 2.58 | 84% | 85% | 0.22 | 0 | 2,234,843 |
 | [`picat-numberlink/`](benchmarks/combinatorial/picat-numberlink/README.md) | 9 | 7.90 | 1.74 | **4.13x** [2.75x–5.43x] | 0 / 0 / 9 | 2.02 | 2.85 | 50% | 67% | 0.32 | 0 | 946,105 |
-| [`picat-rectangle-packing/`](benchmarks/geometric/picat-rectangle-packing/README.md) | 10 | 5.92 | 3.57 | **1.81x** [1.51x–1.89x] | 0 / 0 / 10 | 1.25 | 3.06 | 9% | 51% | 1.92 | 171 | 350,943 |
-| [`picat-vmtl/`](benchmarks/combinatorial/picat-vmtl/README.md) | 10 | 7.21 | 1.29 | **5.48x** [4.83x–7.18x] | 0 / 0 / 10 | 2.35 | 2.82 | 75% | 82% | 0.83 | 0 | 277,527 |
+| [`picat-rectangle-packing/`](benchmarks/geometric/picat-rectangle-packing/README.md) | 10 | 5.92 | 3.57 | **1.81x** [1.51x–1.89x] | 0 / 0 / 10 | 1.25 | 3.07 | 9% | 51% | 1.93 | 171 | 350,943 |
+| [`picat-vmtl/`](benchmarks/combinatorial/picat-vmtl/README.md) | 10 | 7.21 | 1.30 | **5.48x** [4.83x–7.18x] | 0 / 0 / 10 | 2.35 | 2.82 | 75% | 82% | 0.83 | 0 | 277,527 |
 | [`pretolani-pret/`](benchmarks/algebraic/pretolani-pret/README.md) | 8 | 2.67 | 4.27 | **0.62x** [0.62x–0.62x] | 8 / 0 / 0 | 0.51 | 3.00 | 0% | 51% | 0.00 | 560 | 560 |
 | [`qdistsat-qldpc/`](benchmarks/algebraic/qdistsat-qldpc/README.md) | 10 | 2.40 | 1.92 | **1.24x** [1.22x–1.25x] | 0 / 0 / 10 | 0.66 | 2.63 | 37% | 75% | 1.02 | 1,474 | 147,815 |
 | [`queen-armies/`](benchmarks/geometric/queen-armies/README.md) | 8 | 2.04 | 1.48 | **1.39x** [1.29x–1.48x] | 0 / 0 / 8 | 0.66 | 2.42 | 58% | 58% | 0.68 | 0 | 104,931 |
@@ -878,8 +923,8 @@ Every collection lives under `benchmarks/<category>/<collection>/` across 10 log
 | [`vlsat-2/`](benchmarks/circuits-hardware/vlsat-2/README.md) | 10 | 15.52 | 1.00 | **15.5x** [13.7x–22.2x] | 0 / 0 / 10 | 6.42 | 2.04 | 100% | 100% | 0.33 | 0 | 140,639 |
 | [`vzhn-sat-inv-matrix-int/`](benchmarks/algebraic/vzhn-sat-inv-matrix-int/README.md) | 11 | 6.75 | 5.98 | **1.13x** [1.11x–1.25x] | 0 / 0 / 11 | 0.96 | 3.54 | 0% | 48% | 1.43 | 349,168 | 2,450,232 |
 | [`vzhn-sat-inv-matrix-mod/`](benchmarks/algebraic/vzhn-sat-inv-matrix-mod/README.md) | 15 | 5.65 | 1.90 | **1.56x** [1.16x–23.2x] | 0 / 0 / 15 | 1.00 | 2.62 | 38% | 83% | 0.71 | 43,911 | 1,304,169 |
-| [`zed-adversarial-hub/`](benchmarks/combinatorial/zed-adversarial-hub/README.md) | 6 | 3.27 | 2.30 | **1.42x** [1.42x–1.42x] | 0 / 0 / 6 | 0.84 | 2.76 | 26% | 50% | 1.71 | 10,146 | 40,276 |
-| [`zed-adversarial-php/`](benchmarks/combinatorial/zed-adversarial-php/README.md) | 12 | 3.53 | 1.24 | **2.84x** [2.56x–3.08x] | 0 / 0 / 12 | 1.74 | 2.02 | 51% | 98% | 1.31 | 0 | 111,646 |
+| [`zed-adversarial-hub/`](benchmarks/combinatorial/zed-adversarial-hub/README.md) | 6 | 3.28 | 2.30 | **1.42x** [1.42x–1.42x] | 0 / 0 / 6 | 0.84 | 2.76 | 26% | 50% | 1.71 | 10,146 | 40,276 |
+| [`zed-adversarial-php/`](benchmarks/combinatorial/zed-adversarial-php/README.md) | 12 | 3.53 | 1.24 | **2.84x** [2.56x–3.08x] | 0 / 0 / 12 | 1.74 | 2.02 | 51% | 97% | 1.31 | 0 | 111,646 |
 <!-- END_STRUCTURAL_ANALYSIS -->
 
 ## Format Conventions
@@ -888,7 +933,7 @@ Every collection lives under `benchmarks/<category>/<collection>/` across 10 log
 - **DIMACS CNF / XCNF (`cnf-orig/*.cnf.xz`, `cnf-converted/*.cnf.xz`, `xcnf-orig/*.xcnf.xz`, `xcnf-converted/*.xcnf.xz`):** Standard SAT Competition `p cnf <vars> <clauses>` format stored xz-compressed; `.xcnf.xz` files include native [CryptoMiniSat](https://github.com/msoos/cryptominisat) `x l1 ... lk 0` XOR parity clauses.
 - **DIMACS-ANF (`anf-converted/*.anf.xz`):** Standard Bosphorus/PolyBoRi Algebraic Normal Form (`p anf <nv> <neq>`, `x <mon1> <mon2> ... 0` over $\mathbb{F}_2$ with `T` = constant `1` and `.` monomial products), generated losslessly in linear size by [`src/to_anf.py`](src/to_anf.py) (degree $\le 2$ from `aig-orig/`, degree $\le 3$ from `xcnf-orig/` / `xcnf-converted/`).
 - **MATA Automata (`mata-orig/*.mata.xz`):** Standard VeriFIT `.mata` NFA format stored xz-compressed.
-- **Ground-Truth Verdict Manifests (`<collection>/expected.tsv`):** Strictly formatted 2-column tab-separated file with **no header**, sorted alphabetically by column 1 (`<instance_without_.xz>\t<SAT|UNSAT|UNKNOWN>`), where column 1 is the exact relative POSIX path inside the primary `*-orig/` directory stripped of `.xz` (e.g., `foo.cnf`, `sortnet_n11_d7.cnf`, `bar.aig`, `aes256_r14_k256_dual_sat.xcnf`, `ARI056_1.mata`, or `<hash>.cnf` for URI-manifest corpora). Programmatically validated across all 90 collections (89 with `expected.tsv`, 21,447 total rows), README tables, and live solver runs by [`src/verify_expected.py`](src/verify_expected.py) (`python3 src/verify_expected.py --check-hygiene` or `python3 src/verify_expected.py --check-run <results.json|logs_dir>`).
+- **Ground-Truth Verdict Manifests (`<collection>/expected.tsv`):** Strictly formatted 2-column tab-separated file with **no header**, sorted alphabetically by column 1 (`<instance_without_.xz>\t<SAT|UNSAT|UNKNOWN>`), where column 1 is the exact relative POSIX path inside the primary `*-orig/` directory stripped of `.xz` (e.g., `foo.cnf`, `sortnet_n11_d7.cnf`, `bar.aig`, `aes256_r14_k256_dual_sat.xcnf`, `ARI056_1.mata`, or `<hash>.cnf` for URI-manifest corpora). Programmatically validated across all 98 collections (97 with `expected.tsv`, 21,560 total rows), README tables, and live solver runs by [`src/verify_expected.py`](src/verify_expected.py) (`python3 src/verify_expected.py --check-hygiene` or `python3 src/verify_expected.py --check-run <results.json|logs_dir>`).
 - **Format Exclusion Manifests (`<collection>/format_exclusions.tsv`):** Optional 3-column tab-separated manifest (`<converted_dir>\t<rel_stem>\t<reason>`) explicitly documenting converted artifacts omitted to respect GitHub's `< 95 MB` per-file size limit (e.g., [`benchmarks/circuits-hardware/guillochon-oeis-a067782-sortnet/format_exclusions.tsv`](benchmarks/circuits-hardware/guillochon-oeis-a067782-sortnet/format_exclusions.tsv)); validated strictly by [`src/verify_expected.py`](src/verify_expected.py) so any accidental omission still fails.
 
 ## License

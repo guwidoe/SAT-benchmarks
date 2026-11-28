@@ -1,0 +1,10 @@
+cec_adder_24b_buggy_carry.aig	SAT
+cec_adder_24b_csel_vs_cla.aig	UNSAT
+cec_adder_32b_bk_vs_sklansky.aig	UNSAT
+cec_alu_16b_opt_bug.aig	SAT
+cec_alu_16b_opt_eq.aig	UNSAT
+cec_mult_10x10_booth_vs_dadda.aig	UNSAT
+cec_mult_8x8_booth_bug.aig	SAT
+cec_mult_8x8_booth_vs_dadda.aig	UNSAT
+sec_retimed_mac_k4_eq.aig	UNSAT
+sec_retimed_mac_k6_bug.aig	SAT

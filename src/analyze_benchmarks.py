@@ -674,7 +674,10 @@ def upsert_section(readme_path: Path, block: str) -> bool:
     return False
 
 
-def render_root_overview(suite_results: dict[str, list[InstanceStats]]) -> str:
+def render_root_overview(
+    suite_results: dict[str, list[InstanceStats]],
+    suite_dir_map: dict[str, Path] | None = None,
+) -> str:
     total_inst = sum(len(gs) for gs in suite_results.values())
     n_colls = sum(1 for gs in suite_results.values() if gs)
     n_anf = sum(1 for gs in suite_results.values() for x in gs if x.anf_eqs is not None)
@@ -712,8 +715,13 @@ def render_root_overview(suite_results: dict[str, list[InstanceStats]]) -> str:
         tot_xor = sum(x.xor_clauses for x in gs)
         tot_anf = sum(x.anf_eqs or 0 for x in gs)
         r_span = f"{fmt_rho(min(rhos))}–{fmt_rho(max(rhos))}" if len(gs) > 1 else fmt_rho(med_r)
+        rel_suite = (
+            suite_dir_map[suite].relative_to(REPO_ROOT).as_posix()
+            if suite_dir_map and suite in suite_dir_map
+            else suite
+        )
         lines.append(
-            f"| [`{suite}/`]({suite}/README.md) | {len(gs)} | {fmt_alpha(med_a)} | {fmt_alpha(med_ac)} | "
+            f"| [`{suite}/`]({rel_suite}/README.md) | {len(gs)} | {fmt_alpha(med_a)} | {fmt_alpha(med_ac)} | "
             f"**{fmt_rho(med_r)}** [{r_span}] | {n_u} / {n_n} / {n_o} | {med_kap:.2f} | {med_kavg:.2f} | "
             f"{med_bin:.0f}% | {med_horn:.0f}% | {med_cv:.2f} | {tot_xor:,} | {tot_anf:,} |"
         )
@@ -834,8 +842,8 @@ def main() -> None:
                 desc = (
                     f"This directory stores **{total_uris:,} immutable GBD URI entries** across {len(uri_files)} manifest(s) "
                     f"rather than raw multi-gigabyte CNFs; run `python3 ../../../src/analyze_benchmarks.py --file <downloaded.cnf.xz>` "
-                    f"on any downloaded instance, or see [`../sat-competition-2023-2024-selected/README.md`](../sat-competition-2023-2024-selected/README.md) "
-                    f"for structural and phase-transition metrics on 14 curated SAT Competition Main Track CNFs."
+                    f"on any downloaded instance, or see the curated 14-instance SC 2023–2024 slice summarized above "
+                    f"for structural and phase-transition metrics."
                 )
             md = "\n".join([
                 BEGIN_MARKER,
@@ -848,7 +856,7 @@ def main() -> None:
                 updated += 1
 
         if args.all:
-            root_md = render_root_overview(by_suite)
+            root_md = render_root_overview(by_suite, suite_dir_map)
             # Insert right before `## Format Conventions` in root README if not already marked
             root_readme = REPO_ROOT / "README.md"
             text = root_readme.read_text(encoding="utf-8")

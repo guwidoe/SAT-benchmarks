@@ -401,6 +401,7 @@ def main() -> int:
     ap.add_argument("--benchmarks-dir", default=str(REPO_ROOT), help="SAT-benchmarks root directory.")
     ap.add_argument("--output", required=True, help="Incremental JSONL output file.")
     ap.add_argument("--cores-pool", default="0,1,2,3,4,5,6,7", help="8 dedicated physical cores (default: CCD0 0..7, leaving Core 15 untouched).")
+    ap.add_argument("--modes", default="8c_cpu,8c_gpu,1c_cpu,1c_gpu", help="Comma-separated execution modes subset (8c_cpu,8c_gpu,1c_cpu,1c_gpu).")
     ap.add_argument("--formats", default="cnf,xcnf,aig,anf", help="Comma-separated formats.")
     ap.add_argument("--collections", nargs="+", default=None, help="Optional subset of collections/categories.")
     ap.add_argument("--problems", nargs="+", default=None, help="Optional subset of problems.")
@@ -450,8 +451,16 @@ def main() -> int:
             return min(tmax, args.timeout_cap)
         return tmax
 
+    want_modes = set(rb.flatten_list_arg(args.modes))
+    valid_modes = {"8c_cpu", "8c_gpu", "1c_cpu", "1c_gpu"}
+    unknown_modes = want_modes - valid_modes
+    if unknown_modes:
+        sys.exit(f"ERROR: unknown --modes {sorted(unknown_modes)} (valid: {sorted(valid_modes)})")
+
     phase1_tasks = []
     for mode_name, mc, use_gpu in PHASE1_MODES:
+        if mode_name not in want_modes:
+            continue
         for col_rel, _cs, fmt, stem, fp, ev, tmax in probs:
             if (mode_name, fmt, col_rel, stem) in done:
                 continue
@@ -459,6 +468,8 @@ def main() -> int:
 
     phase2_tasks = []
     for mode_name, mc, use_gpu in PHASE2_MODES:
+        if mode_name not in want_modes:
+            continue
         for col_rel, _cs, fmt, stem, fp, ev, tmax in probs:
             if (mode_name, fmt, col_rel, stem) in done:
                 continue
@@ -470,9 +481,9 @@ def main() -> int:
     total_runs = len(phase1_tasks) + len(phase2_tasks)
     print(f"[matrix] Binary: {frob_bin}", flush=True)
     print(f"[matrix] Pool ({len(pool_cores)} physical cores): {pool_cores} | 8C mask: {mask_8c}", flush=True)
-    print(f"[matrix] Problems: {len(probs)} across formats {want_formats} | Skipped (--resume): {len(done)}", flush=True)
-    print(f"[matrix] Phase 1 (8-core sequential: 8c_cpu + 8c_gpu): {len(phase1_tasks)} runs", flush=True)
-    print(f"[matrix] Phase 2 (1-core 8-way dynamic pool: 1c_cpu + 1c_gpu): {len(phase2_tasks)} runs", flush=True)
+    print(f"[matrix] Modes: {sorted(want_modes)} | Problems: {len(probs)} across formats {want_formats} | Skipped (--resume): {len(done)}", flush=True)
+    print(f"[matrix] Phase 1 (8-core sequential): {len(phase1_tasks)} runs", flush=True)
+    print(f"[matrix] Phase 2 (1-core 8-way dynamic pool): {len(phase2_tasks)} runs", flush=True)
     print(f"[matrix] Total pending runs: {total_runs} -> {out_path}", flush=True)
 
     if args.dry_run:

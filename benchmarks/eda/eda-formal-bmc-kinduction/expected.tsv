@@ -1,0 +1,8 @@
+bmc_fifo_overflow_k10.aig	SAT
+bmc_fifo_overflow_k14.aig	SAT
+bmc_pipe_alu_bug_k12.aig	SAT
+bmc_pipe_alu_bug_k8.aig	SAT
+kind_arbiter_mutex_k8.aig	UNSAT
+kind_fifo_inv_k8.aig	UNSAT
+kind_pipe_alu_safe_k10.aig	UNSAT
+kind_pipe_alu_safe_k6.aig	UNSAT

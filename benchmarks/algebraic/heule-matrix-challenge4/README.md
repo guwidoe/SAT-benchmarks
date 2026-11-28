@@ -55,7 +55,7 @@ Plain Brent-equation CNF encoding for the famous open $R = 22$ $3\times 3$ matri
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | `MM-22` | 24,975 | 111,780 | 4.48 | 2.45 | **1.83x** (Over) | 0.95 | 3.20 (4) | 32% | 74% | 48% | 0.95 | 7,290 |
 
-**Collection Phase-Transition Summary (1 instance, 4 formats: 1 CNF / 1 AIG / 1 XCNF / 1 ANF):** median $\rho_{\mathrm{crit}} = 1.83\times$ (range `1.83x–1.83x`), median $\kappa = 0.95$, regime split **0 Under / 0 Near-critical / 1 Over**, total extracted native XOR parity clauses = **7,290**, total ANF equations = **60,750**.
+**Collection Phase-Transition Summary (1 instances, 4 formats: 1 CNF / 1 AIG / 1 XCNF / 1 ANF):** median $\rho_{\mathrm{crit}} = 1.83\times$ (range `1.83x–1.83x`), median $\kappa = 0.95$, regime split **0 Under / 0 Near-critical / 1 Over**, total extracted native XOR parity clauses = **7,290**, total ANF equations = **60,750**.
 <!-- END_STRUCTURAL_ANALYSIS -->
 
 ## References

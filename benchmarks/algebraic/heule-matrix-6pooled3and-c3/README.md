@@ -55,7 +55,7 @@ Compact pooled-AND (`6pooled3and`) re-encoding of `challenge3`, asking whether a
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | `MM-23-63-no-type3` | 21,033 | 186,651 | 8.87 | 3.37 | **2.63x** (Over) | 1.22 | 4.70 (6) | 27% | 48% | 48% | 0.53 | 4,374 |
 
-**Collection Phase-Transition Summary (1 instance, 4 formats: 1 CNF / 1 AIG / 1 XCNF / 1 ANF):** median $\rho_{\mathrm{crit}} = 2.63\times$ (range `2.63x–2.63x`), median $\kappa = 1.22$, regime split **0 Under / 0 Near-critical / 1 Over**, total extracted native XOR parity clauses = **4,374**, total ANF equations = **88,236**.
+**Collection Phase-Transition Summary (1 instances, 4 formats: 1 CNF / 1 AIG / 1 XCNF / 1 ANF):** median $\rho_{\mathrm{crit}} = 2.63\times$ (range `2.63x–2.63x`), median $\kappa = 1.22$, regime split **0 Under / 0 Near-critical / 1 Over**, total extracted native XOR parity clauses = **4,374**, total ANF equations = **88,236**.
 <!-- END_STRUCTURAL_ANALYSIS -->
 
 ## References

@@ -55,7 +55,7 @@ Tests whether an $R = 23$ $\mathbb{F}_2$ $3\times 3$ matrix-multiplication schem
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | `MM-23-no-type3` | 26,541 | 117,153 | 4.41 | 2.43 | **1.82x** (Over) | 0.94 | 3.18 (4) | 32% | 73% | 47% | 0.96 | 8,019 |
 
-**Collection Phase-Transition Summary (1 instance, 4 formats: 1 CNF / 1 AIG / 1 XCNF / 1 ANF):** median $\rho_{\mathrm{crit}} = 1.82\times$ (range `1.82x–1.82x`), median $\kappa = 0.94$, regime split **0 Under / 0 Near-critical / 1 Over**, total extracted native XOR parity clauses = **8,019**, total ANF equations = **63,936**.
+**Collection Phase-Transition Summary (1 instances, 4 formats: 1 CNF / 1 AIG / 1 XCNF / 1 ANF):** median $\rho_{\mathrm{crit}} = 1.82\times$ (range `1.82x–1.82x`), median $\kappa = 0.94$, regime split **0 Under / 0 Near-critical / 1 Over**, total extracted native XOR parity clauses = **8,019**, total ANF equations = **63,936**.
 <!-- END_STRUCTURAL_ANALYSIS -->
 
 ## References

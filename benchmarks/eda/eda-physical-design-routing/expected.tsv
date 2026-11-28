@@ -1,0 +1,10 @@
+pd_channel_14nets_5trk_unsat.cnf	UNSAT
+pd_channel_14nets_6trk_sat.cnf	SAT
+pd_channel_20nets_8trk_sat.cnf	SAT
+pd_grid_route_6x6_8nets_sat.cnf	SAT
+pd_grid_route_6x6_congest_unsat.cnf	UNSAT
+pd_grid_route_7x7_10nets_sat.cnf	SAT
+pd_grid_route_7x7_congest_unsat.cnf	UNSAT
+pd_grid_route_8x8_12nets_sat.cnf	SAT
+pd_place_10cells_sat.cnf	SAT
+pd_place_10cells_tight_unsat.cnf	UNSAT

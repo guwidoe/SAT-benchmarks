@@ -1,0 +1,10 @@
+atpg_alu16_sa0_deep.aig	SAT
+atpg_alu16_sa1_carry.aig	SAT
+atpg_carry_skip_sa1_red.aig	UNSAT
+atpg_cla32_sa0_prop.aig	SAT
+atpg_delay_alu12_slow_rise.aig	SAT
+atpg_ecc_hamming_mask_red.aig	UNSAT
+atpg_mult6_redundant_sa0.aig	UNSAT
+atpg_mult8_sa0_mid.aig	SAT
+atpg_mult8_sa1_pp.aig	SAT
+atpg_tmr_voter_sa0_red.aig	UNSAT

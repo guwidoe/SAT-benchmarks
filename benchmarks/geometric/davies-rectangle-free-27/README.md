@@ -129,8 +129,8 @@ Both instances share **5,244 variables** and an identical **1,067,824-clause bas
 
 | Instance | Active $n$ | Clauses $m$ | $\alpha=m/n$ | $\alpha_c^{\mathrm{eff}}$ | $\rho_{\mathrm{crit}}$ (Regime) | $\kappa$ | $\bar{k}$ ($k_{\max}$) | Bin% | Horn% | Pos% | Deg CV | XORs |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `01-known-unsat` | 5,244 | 1,067,876 | 203.64 | 3.23 | **63.1x** (Over) | 42.58 | 2.98 (27) | 11% | 100% | 6% | 0.24 | 0 |
-| `02-open` | 5,244 | 1,067,827 | 203.63 | 3.23 | **63.1x** (Over) | 42.57 | 2.98 (27) | 11% | 100% | 6% | 0.24 | 0 |
+| `01-known-unsat` | 5,244 | 1,067,876 | 203.6 | 3.23 | **63.1x** (Over) | 42.58 | 2.98 (27) | 11% | 100% | 6% | 0.24 | 0 |
+| `02-open` | 5,244 | 1,067,827 | 203.6 | 3.23 | **63.1x** (Over) | 42.57 | 2.98 (27) | 11% | 100% | 6% | 0.24 | 0 |
 
 **Collection Phase-Transition Summary (2 instances, 4 formats: 2 CNF / 2 AIG / 2 XCNF / 2 ANF):** median $\rho_{\mathrm{crit}} = 63.1\times$ (range `63.1x–63.1x`), median $\kappa = 42.57$, regime split **0 Under / 0 Near-critical / 2 Over**, total extracted native XOR parity clauses = **0**, total ANF equations = **2,340,047**.
 <!-- END_STRUCTURAL_ANALYSIS -->

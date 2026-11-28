@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 440" width="920" height="440" role="img" aria-label="EDA Formal Verification BMC and k-Induction Architecture">
+  <defs>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#2563eb"/></marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#16a34a"/></marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#dc2626"/></marker>
+  </defs>
+  <rect x="2" y="2" width="916" height="436" rx="12" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+  <g font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+    <text x="28" y="34" font-size="17.5" font-weight="700" fill="#0f172a">EDA Formal Verification: Bounded Model Checking &amp; k-Induction</text>
+    <text x="28" y="53" font-size="11.8" fill="#475569">Sequential RTL unrolling (16-bit Pipelined ALU, Circular FIFO, 8-Master Bus Arbiter) into combinational AIGER 1.9</text>
+    <rect x="744" y="18" width="150" height="24" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+    <text x="819" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">4 SAT · 4 UNSAT</text>
+    <line x1="24" y1="65" x2="896" y2="65" stroke="#e2e8f0" stroke-width="1"/>
+    <rect x="24" y="78" width="872" height="162" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="40" y="100" font-size="13" font-weight="700" fill="#0f172a">1. Bounded Model Checking (BMC — Bug Hunting, SAT Counterexample Trace)</text>
+    <text x="40" y="116" font-size="10.4" fill="#475569">Start from Reset State I(s₀), unroll transition relation T(sₜ, iₜ, sₜ₊₁) for k cycles, assert ⋁ ¬P(sₜ)</text>
+    <rect x="128" y="132" width="102" height="58" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+    <text x="179" y="155" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">t = 0</text>
+    <text x="179" y="172" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#1d4ed8">T(s, in)</text>
+    <line x1="179" y1="190" x2="179" y2="210" stroke="#dc2626" stroke-width="1.4" marker-end="url(#arr-r)"/>
+    <line x1="230" y1="161" x2="260" y2="161" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr-b)"/>
+    <rect x="262" y="132" width="102" height="58" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+    <text x="313" y="155" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">t = 1</text>
+    <text x="313" y="172" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#1d4ed8">T(s, in)</text>
+    <line x1="313" y1="190" x2="313" y2="210" stroke="#dc2626" stroke-width="1.4" marker-end="url(#arr-r)"/>
+    <line x1="364" y1="161" x2="394" y2="161" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr-b)"/>
+    <rect x="396" y="132" width="102" height="58" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+    <text x="447" y="155" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">t = 2</text>
+    <text x="447" y="172" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#1d4ed8">T(s, in)</text>
+    <line x1="447" y1="190" x2="447" y2="210" stroke="#dc2626" stroke-width="1.4" marker-end="url(#arr-r)"/>
+    <line x1="498" y1="161" x2="528" y2="161" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr-b)"/>
+    <rect x="530" y="132" width="102" height="58" rx="7" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.4"/>
+    <text x="581" y="155" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">...</text>
+    <line x1="632" y1="161" x2="662" y2="161" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr-b)"/>
+    <rect x="664" y="132" width="102" height="58" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+    <text x="715" y="155" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">t = k-1</text>
+    <text x="715" y="172" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#1d4ed8">T(s, in)</text>
+    <line x1="715" y1="190" x2="715" y2="210" stroke="#dc2626" stroke-width="1.4" marker-end="url(#arr-r)"/>
+    <rect x="40" y="141" width="66" height="40" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>
+    <text x="73" y="165" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">Init s₀</text>
+    <line x1="106" y1="161" x2="126" y2="161" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr-b)"/>
+    <rect x="128" y="212" width="640" height="20" rx="5" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+    <text x="448" y="226" text-anchor="middle" font-size="10.2" font-weight="700" fill="#b91c1c">Bug Monitor: ⋁ₜ ¬Property(sₜ) = 1  (SAT yields concrete failing clock trace!)</text>
+    <rect x="786" y="138" width="96" height="52" rx="7" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4"/>
+    <text x="834" y="160" text-anchor="middle" font-size="11" font-weight="700" fill="#b91c1c">SAT Bug</text>
+    <text x="834" y="177" text-anchor="middle" font-size="9.2" fill="#7f1d1d">Bypass / FIFO</text>
+    <rect x="24" y="254" width="872" height="162" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="40" y="276" font-size="13" font-weight="700" fill="#0f172a">2. k-Induction Safety Proof (Unbounded Invariant Verification, UNSAT)</text>
+    <text x="40" y="292" font-size="10.4" fill="#475569">Start from arbitrary symbolic state s₀; assume P(s₀) ∧ … ∧ P(sₖ₋₁) and assert ¬P(sₖ) — UNSAT proves ∀t P(sₜ)</text>
+    <rect x="40" y="317" width="66" height="40" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.4"/>
+    <text x="73" y="341" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5b21b6">Any s₀</text>
+    <line x1="106" y1="337" x2="126" y2="337" stroke="#16a34a" stroke-width="1.8" marker-end="url(#arr-g)"/>
+    <rect x="128" y="308" width="106" height="62" rx="7" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.4"/>
+    <text x="181" y="330" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Frame 0</text>
+    <text x="181" y="352" text-anchor="middle" font-size="9.5" font-weight="700" fill="#16a34a">Assume P(s₀)</text>
+    <line x1="234" y1="339" x2="260" y2="339" stroke="#16a34a" stroke-width="1.8" marker-end="url(#arr-g)"/>
+    <rect x="262" y="308" width="106" height="62" rx="7" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.4"/>
+    <text x="315" y="330" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Frame 1</text>
+    <text x="315" y="352" text-anchor="middle" font-size="9.5" font-weight="700" fill="#16a34a">Assume P(s₁)</text>
+    <line x1="368" y1="339" x2="394" y2="339" stroke="#16a34a" stroke-width="1.8" marker-end="url(#arr-g)"/>
+    <rect x="396" y="308" width="106" height="62" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="1.4"/>
+    <text x="449" y="330" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">...</text>
+    <text x="449" y="352" text-anchor="middle" font-size="9.5" font-weight="700" fill="#64748b">Assume …</text>
+    <line x1="502" y1="339" x2="528" y2="339" stroke="#16a34a" stroke-width="1.8" marker-end="url(#arr-g)"/>
+    <rect x="530" y="308" width="106" height="62" rx="7" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.4"/>
+    <text x="583" y="330" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Frame k-1</text>
+    <text x="583" y="352" text-anchor="middle" font-size="9.5" font-weight="700" fill="#16a34a">Assume P(sₖ₋₁)</text>
+    <line x1="636" y1="339" x2="662" y2="339" stroke="#16a34a" stroke-width="1.8" marker-end="url(#arr-g)"/>
+    <rect x="664" y="308" width="106" height="62" rx="7" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4"/>
+    <text x="717" y="330" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Frame k</text>
+    <text x="717" y="352" text-anchor="middle" font-size="9.5" font-weight="700" fill="#dc2626">Assert ¬P(sₖ)</text>
+    <rect x="786" y="313" width="96" height="52" rx="7" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.4"/>
+    <text x="834" y="335" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">UNSAT</text>
+    <text x="834" y="352" text-anchor="middle" font-size="9.2" fill="#166534">Safe ∀t ≥ 0</text>
+    <text x="460" y="399" text-anchor="middle" font-size="10.2" fill="#475569">4 Formats: aig-orig/*.aig.xz · cnf-converted/*.cnf.xz · xcnf-converted/*.xcnf.xz · anf-converted/*.anf.xz</text>
+  </g>
+</svg>
