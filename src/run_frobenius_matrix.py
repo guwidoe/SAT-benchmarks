@@ -466,24 +466,33 @@ def main() -> int:
                 continue
             phase1_tasks.append((mode_name, mc, use_gpu, col_rel, fmt, stem, fp, ev, _cap(tmax)))
 
-    phase2_tasks = []
+    # Strict single-GPU exclusivity: `1c_gpu` MUST run serialized (1 GPU benchmark at a time!)
+    # so GPU benchmarks never contend on the single GPU or CUDA driver. Only `1c_cpu` runs in
+    # the parallel physical-core pool (total active threads <= physical cores)!
+    phase2_cpu_tasks = []
+    phase2_gpu_tasks = []
     for mode_name, mc, use_gpu in PHASE2_MODES:
         if mode_name not in want_modes:
             continue
         for col_rel, _cs, fmt, stem, fp, ev, tmax in probs:
             if (mode_name, fmt, col_rel, stem) in done:
                 continue
-            phase2_tasks.append((mode_name, mc, use_gpu, col_rel, fmt, stem, fp, ev, _cap(tmax)))
+            task = (mode_name, mc, use_gpu, col_rel, fmt, stem, fp, ev, _cap(tmax))
+            if use_gpu:
+                phase2_gpu_tasks.append(task)
+            else:
+                phase2_cpu_tasks.append(task)
 
-    # Order Phase 2 LPT (longest timeouts first) for optimal 8-worker pool load balance
-    phase2_tasks.sort(key=lambda t: (-t[8], t[0], t[4], t[3], t[5]))
+    # Order parallel CPU Phase 2 LPT (longest timeouts first) for optimal physical-core pool load balance
+    phase2_cpu_tasks.sort(key=lambda t: (-t[8], t[0], t[4], t[3], t[5]))
 
-    total_runs = len(phase1_tasks) + len(phase2_tasks)
+    total_runs = len(phase1_tasks) + len(phase2_cpu_tasks) + len(phase2_gpu_tasks)
     print(f"[matrix] Binary: {frob_bin}", flush=True)
     print(f"[matrix] Pool ({len(pool_cores)} physical cores): {pool_cores} | 8C mask: {mask_8c}", flush=True)
     print(f"[matrix] Modes: {sorted(want_modes)} | Problems: {len(probs)} across formats {want_formats} | Skipped (--resume): {len(done)}", flush=True)
     print(f"[matrix] Phase 1 (8-core sequential): {len(phase1_tasks)} runs", flush=True)
-    print(f"[matrix] Phase 2 (1-core 8-way dynamic pool): {len(phase2_tasks)} runs", flush=True)
+    print(f"[matrix] Phase 2a (1-core CPU, {len(pool_cores)}-way physical-core pool): {len(phase2_cpu_tasks)} runs", flush=True)
+    print(f"[matrix] Phase 2b (1-core GPU, strictly serialized 1-at-a-time): {len(phase2_gpu_tasks)} runs", flush=True)
     print(f"[matrix] Total pending runs: {total_runs} -> {out_path}", flush=True)
 
     if args.dry_run:
@@ -548,9 +557,9 @@ def main() -> int:
                     _record(fout, rec, "P1-8C")
                 write_matrix_reports(out_path, quiet=True)
 
-            # PHASE 2: All 1-core benchmarks in a dynamic 8-worker work queue pooling 8 cores!
-            if phase2_tasks:
-                print(f"\n=== PHASE 2: Running {len(phase2_tasks)} 1-core benchmarks across {len(pool_cores)}-core dynamic pool ===", flush=True)
+            # PHASE 2a: All 1-core CPU benchmarks in a dynamic physical-core pool!
+            if phase2_cpu_tasks:
+                print(f"\n=== PHASE 2a: Running {len(phase2_cpu_tasks)} 1-core CPU benchmarks across {len(pool_cores)}-core physical pool ===", flush=True)
                 core_q: queue.Queue[int] = queue.Queue()
                 for c in pool_cores:
                     core_q.put(c)
@@ -578,9 +587,32 @@ def main() -> int:
                         core_q.put(cid)
 
                 with concurrent.futures.ThreadPoolExecutor(max_workers=len(pool_cores)) as ex:
-                    futs = [ex.submit(_worker_1c, t) for t in phase2_tasks]
+                    futs = [ex.submit(_worker_1c, t) for t in phase2_cpu_tasks]
                     for fut in concurrent.futures.as_completed(futs):
-                        _record(fout, fut.result(), "P2-1C")
+                        _record(fout, fut.result(), "P2-1C-CPU")
+                write_matrix_reports(out_path, quiet=True)
+
+            # PHASE 2b: All 1-core GPU benchmarks strictly serialized (1 GPU job at a time)!
+            if phase2_gpu_tasks:
+                gpu_core = str(pool_cores[0])
+                print(f"\n=== PHASE 2b: Running {len(phase2_gpu_tasks)} 1-core GPU benchmarks strictly serialized (1-at-a-time) on core {gpu_core} ===", flush=True)
+                for mode_name, mc, use_gpu, col_rel, fmt, stem, fp, ev, tmax in phase2_gpu_tasks:
+                    rec = run_one(
+                        frob_bin=frob_bin,
+                        mode_name=mode_name,
+                        max_cores=mc,
+                        use_gpu=use_gpu,
+                        core_mask=gpu_core,
+                        col=col_rel,
+                        fmt=fmt,
+                        stem=stem,
+                        src_path=fp,
+                        expected=ev,
+                        timeout_s=tmax,
+                        verify_models=args.verify_models,
+                        tmp_root=tmp_root,
+                    )
+                    _record(fout, rec, "P2-1C-GPU")
 
         write_matrix_reports(out_path, quiet=False)
         print(f"\n[matrix] Finished {completed} runs in {time.perf_counter() - t_start:.1f}s -> {out_path}", flush=True)
