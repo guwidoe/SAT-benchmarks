@@ -76,6 +76,10 @@ def host_load_1m() -> float:
 def parse_frobenius_extra(stdout: str) -> dict[str, Any]:
     out: dict[str, Any] = {
         "internal_ms": None,
+        "parse_ms": None,
+        "solve_ms": None,
+        "gpu_init_ms": None,
+        "verify_ms": None,
         "conflicts": None,
         "decisions": None,
         "propagations": None,
@@ -85,6 +89,10 @@ def parse_frobenius_extra(stdout: str) -> dict[str, Any]:
     m = re.search(r"time=([\d.]+)ms", stdout)
     if m:
         out["internal_ms"] = float(m.group(1))
+    for k in ("parse", "solve", "gpu_init", "verify"):
+        mk = re.search(rf"\b{k}=([\d.]+)ms", stdout)
+        if mk:
+            out[f"{k}_ms"] = float(mk.group(1))
     for k in ("conflicts", "decisions", "propagations"):
         mk = re.search(rf"{k}=(\d+)", stdout)
         if mk:
