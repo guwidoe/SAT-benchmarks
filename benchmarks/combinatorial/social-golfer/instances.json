@@ -1,0 +1,807 @@
+{
+  "collection": "social-golfer",
+  "encoding_version": "1.0.0",
+  "instances": [
+    {
+      "instance": "sgp_g4_p3_w4.cnf",
+      "g": 4,
+      "p": 3,
+      "w": 4,
+      "v": 12,
+      "symmetry_breaking": true,
+      "tier": "boundary",
+      "expected": "SAT",
+      "basis": [
+        "witness schedule from the supplement of doi:10.5281/zenodo.23022671"
+      ],
+      "vars": 984,
+      "clauses": 3001,
+      "cnf_xz_bytes": 6380,
+      "witness": {
+        "source": "frontier-certificates.jsonl.gz",
+        "certificate_weeks": 4,
+        "schedule_sha256": "ce90edb1aca6e218516032306656e85447906c9c9bc41076ca6cb995fc1fe53f",
+        "family": "transversal_design_prime_power"
+      }
+    },
+    {
+      "instance": "sgp_g4_p3_w5.cnf",
+      "g": 4,
+      "p": 3,
+      "w": 5,
+      "v": 12,
+      "symmetry_breaking": true,
+      "tier": "boundary",
+      "expected": "UNSAT",
+      "basis": [
+        "Rees & Stinson, On resolvable group-divisible designs with block size 3, Ars Combin. 23 (1987) 107-120"
+      ],
+      "vars": 1230,
+      "clauses": 3916,
+      "cnf_xz_bytes": 7988
+    },
+    {
+      "instance": "sgp_g5_p3_w7.cnf",
+      "g": 5,
+      "p": 3,
+      "w": 7,
+      "v": 15,
+      "symmetry_breaking": true,
+      "tier": "boundary",
+      "expected": "SAT",
+      "basis": [
+        "Kirkman's schoolgirl problem (1850); Kirkman triple system of order 15"
+      ],
+      "vars": 2730,
+      "clauses": 10418,
+      "cnf_xz_bytes": 18260,
+      "witness": {
+        "source": "frontier-certificates.jsonl.gz",
+        "certificate_weeks": 7,
+        "schedule_sha256": "98c03474e80f28ff99dd0114fdb56a880df3b4cbda40661266fdac7b5e742ac6",
+        "family": "kts"
+      }
+    },
+    {
+      "instance": "sgp_g5_p3_w8.cnf",
+      "g": 5,
+      "p": 3,
+      "w": 8,
+      "v": 15,
+      "symmetry_breaking": true,
+      "tier": "boundary",
+      "expected": "UNSAT",
+      "basis": [
+        "counting bound: each golfer meets p-1 new partners per week, so w <= floor((gp-1)/(p-1))"
+      ],
+      "vars": 3120,
+      "clauses": 12326,
+      "cnf_xz_bytes": 20344
+    },
+    {
+      "instance": "sgp_g4_p4_w5.cnf",
+      "g": 4,
+      "p": 4,
+      "w": 5,
+      "v": 16,
+      "symmetry_breaking": true,
+      "tier": "boundary",
+      "expected": "SAT",
+      "basis": [
+        "affine plane of prime-power order q (q MOLS-equivalent: SGP(q,q,q+1))"
+      ],
+      "vars": 2120,
+      "clauses": 6824,
+      "cnf_xz_bytes": 13156,
+      "witness": {
+        "source": "frontier-certificates.jsonl.gz",
+        "certificate_weeks": 5,
+        "schedule_sha256": "d477fe586f93db4d89d8cc63099619591bcb40af3d0041e469b29cae26763cad",
+        "family": "affine_plane_prime_power"
+      }
+    },
+    {
+      "instance": "sgp_g4_p4_w6.cnf",
+      "g": 4,
+      "p": 4,
+      "w": 6,
+      "v": 16,
+      "symmetry_breaking": true,
+      "tier": "boundary",
+      "expected": "UNSAT",
+      "basis": [
+        "counting bound: each golfer meets p-1 new partners per week, so w <= floor((gp-1)/(p-1))"
+      ],
+      "vars": 2544,
+      "clauses": 8548,
+      "cnf_xz_bytes": 16080
+    },
+    {
+      "instance": "sgp_g5_p4_w5.cnf",
+      "g": 5,
+      "p": 4,
+      "w": 5,
+      "v": 20,
+      "symmetry_breaking": true,
+      "tier": "boundary",
+      "expected": "SAT",
+      "basis": [
+        "witness schedule from the supplement of doi:10.5281/zenodo.23022671"
+      ],
+      "vars": 3350,
+      "clauses": 11976,
+      "cnf_xz_bytes": 18876,
+      "witness": {
+        "source": "frontier-certificates.jsonl.gz",
+        "certificate_weeks": 5,
+        "schedule_sha256": "515990e450af3dbdc2a243946fe073e40a640423a6410ddd5c02d264df9f1fd6",
+        "family": "transversal_design_prime_power"
+      }
+    },
+    {
+      "instance": "sgp_g5_p4_w6.cnf",
+      "g": 5,
+      "p": 4,
+      "w": 6,
+      "v": 20,
+      "symmetry_breaking": true,
+      "tier": "boundary",
+      "expected": "UNSAT",
+      "basis": [
+        "Kreher, Ling, Rees & Lam, A note on {4}-GDDs of type 2^10, Discrete Math. 261 (2003) 373-376, doi:10.1016/S0012-365X(02)00482-X"
+      ],
+      "vars": 4020,
+      "clauses": 14940,
+      "cnf_xz_bytes": 25040
+    },
+    {
+      "instance": "sgp_g5_p5_w6.cnf",
+      "g": 5,
+      "p": 5,
+      "w": 6,
+      "v": 25,
+      "symmetry_breaking": true,
+      "tier": "boundary",
+      "expected": "SAT",
+      "basis": [
+        "affine plane of prime-power order q (q MOLS-equivalent: SGP(q,q,q+1))"
+      ],
+      "vars": 6150,
+      "clauses": 22990,
+      "cnf_xz_bytes": 36540,
+      "witness": {
+        "source": "frontier-certificates.jsonl.gz",
+        "certificate_weeks": 6,
+        "schedule_sha256": "25b995e1161e90a98e4a3cab77438e43e90421170c4b1a8680bde9dec90ceed8",
+        "family": "affine_plane_prime_power"
+      }
+    },
+    {
+      "instance": "sgp_g5_p5_w7.cnf",
+      "g": 5,
+      "p": 5,
+      "w": 7,
+      "v": 25,
+      "symmetry_breaking": true,
+      "tier": "boundary",
+      "expected": "UNSAT",
+      "basis": [
+        "counting bound: each golfer meets p-1 new partners per week, so w <= floor((gp-1)/(p-1))"
+      ],
+      "vars": 7175,
+      "clauses": 27870,
+      "cnf_xz_bytes": 42624
+    },
+    {
+      "instance": "sgp_g6_p6_w3.cnf",
+      "g": 6,
+      "p": 6,
+      "w": 3,
+      "v": 36,
+      "symmetry_breaking": true,
+      "tier": "boundary",
+      "expected": "SAT",
+      "basis": [
+        "witness schedule from the supplement of doi:10.5281/zenodo.23022671"
+      ],
+      "vars": 6318,
+      "clauses": 23094,
+      "cnf_xz_bytes": 38628,
+      "witness": {
+        "source": "frontier-certificates.jsonl.gz",
+        "certificate_weeks": 3,
+        "schedule_sha256": "b8bb4079727f4771437f54224b9358700bde9de8eee7a66bc30008cb13ac93d0",
+        "family": "molr_from_mols"
+      }
+    },
+    {
+      "instance": "sgp_g6_p6_w4.cnf",
+      "g": 6,
+      "p": 6,
+      "w": 4,
+      "v": 36,
+      "symmetry_breaking": true,
+      "tier": "boundary",
+      "expected": "UNSAT",
+      "basis": [
+        "no pair of orthogonal Latin squares of order 6 (Tarry 1900; Stinson, JCTA 36 (1984) 373-376, doi:10.1016/0097-3165(84)90044-X)"
+      ],
+      "vars": 8424,
+      "clauses": 32046,
+      "cnf_xz_bytes": 52308
+    },
+    {
+      "instance": "sgp_g7_p7_w8.cnf",
+      "g": 7,
+      "p": 7,
+      "w": 8,
+      "v": 49,
+      "symmetry_breaking": true,
+      "tier": "boundary",
+      "expected": "SAT",
+      "basis": [
+        "affine plane of prime-power order q (q MOLS-equivalent: SGP(q,q,q+1))"
+      ],
+      "vars": 30968,
+      "clauses": 147476,
+      "cnf_xz_bytes": 215116,
+      "witness": {
+        "source": "frontier-certificates.jsonl.gz",
+        "certificate_weeks": 8,
+        "schedule_sha256": "717dd7d31b06eb35ee8a8bf5ba0925dd34bcf3499433d0e64c23b3307c79d08f",
+        "family": "affine_plane_prime_power"
+      }
+    },
+    {
+      "instance": "sgp_g8_p4_w8.cnf",
+      "g": 8,
+      "p": 4,
+      "w": 8,
+      "v": 32,
+      "symmetry_breaking": true,
+      "tier": "boundary",
+      "expected": "SAT",
+      "basis": [
+        "Harvey's 32-golfer problem, CSPLib prob010; a 10-week schedule was published by Aguado (2004), A 10 Days Solution to the Social Golfer Problem"
+      ],
+      "vars": 13952,
+      "clauses": 70764,
+      "cnf_xz_bytes": 107860,
+      "witness": {
+        "source": "frontier-certificates.jsonl.gz",
+        "certificate_weeks": 10,
+        "schedule_sha256": "1b9ec80de84bfc86ecef14f596dd1fa3c1b5787a0dc0c551e473b43c5cc9ec26",
+        "family": "rgdd4_max_packing"
+      }
+    },
+    {
+      "instance": "sgp_g8_p4_w9.cnf",
+      "g": 8,
+      "p": 4,
+      "w": 9,
+      "v": 32,
+      "symmetry_breaking": true,
+      "tier": "boundary",
+      "expected": "SAT",
+      "basis": [
+        "Harvey's 32-golfer problem, CSPLib prob010; a 10-week schedule was published by Aguado (2004), A 10 Days Solution to the Social Golfer Problem"
+      ],
+      "vars": 15696,
+      "clauses": 81840,
+      "cnf_xz_bytes": 124256,
+      "witness": {
+        "source": "frontier-certificates.jsonl.gz",
+        "certificate_weeks": 10,
+        "schedule_sha256": "1b9ec80de84bfc86ecef14f596dd1fa3c1b5787a0dc0c551e473b43c5cc9ec26",
+        "family": "rgdd4_max_packing"
+      }
+    },
+    {
+      "instance": "sgp_g8_p4_w10.cnf",
+      "g": 8,
+      "p": 4,
+      "w": 10,
+      "v": 32,
+      "symmetry_breaking": true,
+      "tier": "boundary",
+      "expected": "SAT",
+      "basis": [
+        "Harvey's 32-golfer problem, CSPLib prob010; a 10-week schedule was published by Aguado (2004), A 10 Days Solution to the Social Golfer Problem"
+      ],
+      "vars": 17440,
+      "clauses": 93412,
+      "cnf_xz_bytes": 131056,
+      "witness": {
+        "source": "frontier-certificates.jsonl.gz",
+        "certificate_weeks": 10,
+        "schedule_sha256": "1b9ec80de84bfc86ecef14f596dd1fa3c1b5787a0dc0c551e473b43c5cc9ec26",
+        "family": "rgdd4_max_packing"
+      }
+    },
+    {
+      "instance": "sgp_g8_p4_w11.cnf",
+      "g": 8,
+      "p": 4,
+      "w": 11,
+      "v": 32,
+      "symmetry_breaking": true,
+      "tier": "boundary",
+      "expected": "UNSAT",
+      "basis": [
+        "counting bound: each golfer meets p-1 new partners per week, so w <= floor((gp-1)/(p-1))"
+      ],
+      "vars": 19184,
+      "clauses": 105480,
+      "cnf_xz_bytes": 147308
+    },
+    {
+      "instance": "sgp_g10_p10_w4.cnf",
+      "g": 10,
+      "p": 10,
+      "w": 4,
+      "v": 100,
+      "symmetry_breaking": true,
+      "tier": "boundary",
+      "expected": "SAT",
+      "basis": [
+        "an orthogonal pair of Latin squares of order 10 (Bose, Shrikhande & Parker 1960); three MOLS of order 10 are open"
+      ],
+      "vars": 63400,
+      "clauses": 329010,
+      "cnf_xz_bytes": 345064,
+      "witness": {
+        "source": "frontier-certificates.jsonl.gz",
+        "certificate_weeks": 4,
+        "schedule_sha256": "f2b4227108cadbd8c6809d6e7ce0746b22e52e085aa49bc03404a2067cfc0c84",
+        "family": "molr_group_fill"
+      }
+    },
+    {
+      "instance": "sgp_g8_p4_w6.cnf",
+      "g": 8,
+      "p": 4,
+      "w": 6,
+      "v": 32,
+      "symmetry_breaking": true,
+      "tier": "ladder",
+      "expected": "SAT",
+      "basis": [
+        "Harvey's 32-golfer problem, CSPLib prob010; a 10-week schedule was published by Aguado (2004), A 10 Days Solution to the Social Golfer Problem"
+      ],
+      "vars": 10464,
+      "clauses": 50100,
+      "cnf_xz_bytes": 81272,
+      "witness": {
+        "source": "frontier-certificates.jsonl.gz",
+        "certificate_weeks": 10,
+        "schedule_sha256": "1b9ec80de84bfc86ecef14f596dd1fa3c1b5787a0dc0c551e473b43c5cc9ec26",
+        "family": "rgdd4_max_packing"
+      }
+    },
+    {
+      "instance": "sgp_g8_p4_w7.cnf",
+      "g": 8,
+      "p": 4,
+      "w": 7,
+      "v": 32,
+      "symmetry_breaking": true,
+      "tier": "ladder",
+      "expected": "SAT",
+      "basis": [
+        "Harvey's 32-golfer problem, CSPLib prob010; a 10-week schedule was published by Aguado (2004), A 10 Days Solution to the Social Golfer Problem"
+      ],
+      "vars": 12208,
+      "clauses": 60184,
+      "cnf_xz_bytes": 96768,
+      "witness": {
+        "source": "frontier-certificates.jsonl.gz",
+        "certificate_weeks": 10,
+        "schedule_sha256": "1b9ec80de84bfc86ecef14f596dd1fa3c1b5787a0dc0c551e473b43c5cc9ec26",
+        "family": "rgdd4_max_packing"
+      }
+    },
+    {
+      "instance": "sgp_g6_p5_w5.cnf",
+      "g": 6,
+      "p": 5,
+      "w": 5,
+      "v": 30,
+      "symmetry_breaking": true,
+      "tier": "ladder",
+      "expected": "SAT",
+      "basis": [
+        "witness schedule from the supplement of doi:10.5281/zenodo.23022671"
+      ],
+      "vars": 7425,
+      "clauses": 29288,
+      "cnf_xz_bytes": 47556,
+      "witness": {
+        "source": "frontier-certificates.jsonl.gz",
+        "certificate_weeks": 6,
+        "schedule_sha256": "a7eb7a35fa4d1246e3128a97d8da0f46b5216e11aa219ca77c2f72c24b9bd0d3",
+        "family": "published_schedule_bank"
+      }
+    },
+    {
+      "instance": "sgp_g6_p5_w6.cnf",
+      "g": 6,
+      "p": 5,
+      "w": 6,
+      "v": 30,
+      "symmetry_breaking": true,
+      "tier": "ladder",
+      "expected": "SAT",
+      "basis": [
+        "witness schedule from the supplement of doi:10.5281/zenodo.23022671"
+      ],
+      "vars": 8910,
+      "clauses": 36448,
+      "cnf_xz_bytes": 57640,
+      "witness": {
+        "source": "frontier-certificates.jsonl.gz",
+        "certificate_weeks": 6,
+        "schedule_sha256": "a7eb7a35fa4d1246e3128a97d8da0f46b5216e11aa219ca77c2f72c24b9bd0d3",
+        "family": "published_schedule_bank"
+      }
+    },
+    {
+      "instance": "sgp_g7_p5_w6.cnf",
+      "g": 7,
+      "p": 5,
+      "w": 6,
+      "v": 35,
+      "symmetry_breaking": true,
+      "tier": "ladder",
+      "expected": "SAT",
+      "basis": [
+        "witness schedule from the supplement of doi:10.5281/zenodo.23022671"
+      ],
+      "vars": 12180,
+      "clauses": 54121,
+      "cnf_xz_bytes": 87380,
+      "witness": {
+        "source": "frontier-certificates.jsonl.gz",
+        "certificate_weeks": 7,
+        "schedule_sha256": "5103ab19eb5dba1ae4a60187da43ecce181d6a62f083d9b8cd70e22c2578caac",
+        "family": "transversal_design_prime_power"
+      }
+    },
+    {
+      "instance": "sgp_g7_p5_w7.cnf",
+      "g": 7,
+      "p": 5,
+      "w": 7,
+      "v": 35,
+      "symmetry_breaking": true,
+      "tier": "ladder",
+      "expected": "SAT",
+      "basis": [
+        "witness schedule from the supplement of doi:10.5281/zenodo.23022671"
+      ],
+      "vars": 14210,
+      "clauses": 65221,
+      "cnf_xz_bytes": 106752,
+      "witness": {
+        "source": "frontier-certificates.jsonl.gz",
+        "certificate_weeks": 7,
+        "schedule_sha256": "5103ab19eb5dba1ae4a60187da43ecce181d6a62f083d9b8cd70e22c2578caac",
+        "family": "transversal_design_prime_power"
+      }
+    },
+    {
+      "instance": "sgp_g9_p5_w6.cnf",
+      "g": 9,
+      "p": 5,
+      "w": 6,
+      "v": 45,
+      "symmetry_breaking": true,
+      "tier": "ladder",
+      "expected": "SAT",
+      "basis": [
+        "witness schedule from the supplement of doi:10.5281/zenodo.23022671"
+      ],
+      "vars": 20250,
+      "clauses": 104272,
+      "cnf_xz_bytes": 158104,
+      "witness": {
+        "source": "frontier-certificates.jsonl.gz",
+        "certificate_weeks": 10,
+        "schedule_sha256": "8480d381285996aa1eddb2346719a77e9d90ff66254c85e830bdcb1947be7032",
+        "family": "rtd_parallel_class_trade"
+      }
+    },
+    {
+      "instance": "sgp_g7_p7_w4.cnf",
+      "g": 7,
+      "p": 7,
+      "w": 4,
+      "v": 49,
+      "symmetry_breaking": true,
+      "tier": "ladder",
+      "expected": "SAT",
+      "basis": [
+        "affine plane of prime-power order q (q MOLS-equivalent: SGP(q,q,q+1))"
+      ],
+      "vars": 15484,
+      "clauses": 64344,
+      "cnf_xz_bytes": 105260,
+      "witness": {
+        "source": "frontier-certificates.jsonl.gz",
+        "certificate_weeks": 8,
+        "schedule_sha256": "717dd7d31b06eb35ee8a8bf5ba0925dd34bcf3499433d0e64c23b3307c79d08f",
+        "family": "affine_plane_prime_power"
+      }
+    },
+    {
+      "instance": "sgp_g10_p10_w3.cnf",
+      "g": 10,
+      "p": 10,
+      "w": 3,
+      "v": 100,
+      "symmetry_breaking": true,
+      "tier": "ladder",
+      "expected": "SAT",
+      "basis": [
+        "witness schedule from the supplement of doi:10.5281/zenodo.23022671"
+      ],
+      "vars": 47550,
+      "clauses": 239350,
+      "cnf_xz_bytes": 252824,
+      "witness": {
+        "source": "frontier-certificates.jsonl.gz",
+        "certificate_weeks": 4,
+        "schedule_sha256": "f2b4227108cadbd8c6809d6e7ce0746b22e52e085aa49bc03404a2067cfc0c84",
+        "family": "molr_group_fill"
+      }
+    },
+    {
+      "instance": "sgp_g4_p3_w4_nosb.cnf",
+      "g": 4,
+      "p": 3,
+      "w": 4,
+      "v": 12,
+      "symmetry_breaking": false,
+      "tier": "no-symbreak",
+      "expected": "SAT",
+      "basis": [
+        "witness schedule from the supplement of doi:10.5281/zenodo.23022671"
+      ],
+      "vars": 984,
+      "clauses": 2972,
+      "cnf_xz_bytes": 6368,
+      "witness": {
+        "source": "frontier-certificates.jsonl.gz",
+        "certificate_weeks": 4,
+        "schedule_sha256": "ce90edb1aca6e218516032306656e85447906c9c9bc41076ca6cb995fc1fe53f",
+        "family": "transversal_design_prime_power"
+      }
+    },
+    {
+      "instance": "sgp_g4_p3_w5_nosb.cnf",
+      "g": 4,
+      "p": 3,
+      "w": 5,
+      "v": 12,
+      "symmetry_breaking": false,
+      "tier": "no-symbreak",
+      "expected": "UNSAT",
+      "basis": [
+        "Rees & Stinson, On resolvable group-divisible designs with block size 3, Ars Combin. 23 (1987) 107-120"
+      ],
+      "vars": 1230,
+      "clauses": 3880,
+      "cnf_xz_bytes": 7888
+    },
+    {
+      "instance": "sgp_g5_p4_w5_nosb.cnf",
+      "g": 5,
+      "p": 4,
+      "w": 5,
+      "v": 20,
+      "symmetry_breaking": false,
+      "tier": "no-symbreak",
+      "expected": "SAT",
+      "basis": [
+        "witness schedule from the supplement of doi:10.5281/zenodo.23022671"
+      ],
+      "vars": 3350,
+      "clauses": 11925,
+      "cnf_xz_bytes": 18336,
+      "witness": {
+        "source": "frontier-certificates.jsonl.gz",
+        "certificate_weeks": 5,
+        "schedule_sha256": "515990e450af3dbdc2a243946fe073e40a640423a6410ddd5c02d264df9f1fd6",
+        "family": "transversal_design_prime_power"
+      }
+    },
+    {
+      "instance": "sgp_g5_p4_w6_nosb.cnf",
+      "g": 5,
+      "p": 4,
+      "w": 6,
+      "v": 20,
+      "symmetry_breaking": false,
+      "tier": "no-symbreak",
+      "expected": "UNSAT",
+      "basis": [
+        "Kreher, Ling, Rees & Lam, A note on {4}-GDDs of type 2^10, Discrete Math. 261 (2003) 373-376, doi:10.1016/S0012-365X(02)00482-X"
+      ],
+      "vars": 4020,
+      "clauses": 14880,
+      "cnf_xz_bytes": 24404
+    },
+    {
+      "instance": "sgp_g8_p4_w10_nosb.cnf",
+      "g": 8,
+      "p": 4,
+      "w": 10,
+      "v": 32,
+      "symmetry_breaking": false,
+      "tier": "no-symbreak",
+      "expected": "SAT",
+      "basis": [
+        "Harvey's 32-golfer problem, CSPLib prob010; a 10-week schedule was published by Aguado (2004), A 10 Days Solution to the Social Golfer Problem"
+      ],
+      "vars": 17440,
+      "clauses": 93280,
+      "cnf_xz_bytes": 134788,
+      "witness": {
+        "source": "frontier-certificates.jsonl.gz",
+        "certificate_weeks": 10,
+        "schedule_sha256": "1b9ec80de84bfc86ecef14f596dd1fa3c1b5787a0dc0c551e473b43c5cc9ec26",
+        "family": "rgdd4_max_packing"
+      }
+    },
+    {
+      "instance": "sgp_g9_p5_w10.cnf",
+      "g": 9,
+      "p": 5,
+      "w": 10,
+      "v": 45,
+      "symmetry_breaking": true,
+      "tier": "challenge",
+      "expected": "SAT",
+      "basis": [
+        "construction from Witt-Doerring, A Constructive Frontier for the Social Golfer Problem (2026), doi:10.5281/zenodo.23022671"
+      ],
+      "vars": 33750,
+      "clauses": 193572,
+      "cnf_xz_bytes": 246660,
+      "witness": {
+        "source": "frontier-certificates.jsonl.gz",
+        "certificate_weeks": 10,
+        "schedule_sha256": "8480d381285996aa1eddb2346719a77e9d90ff66254c85e830bdcb1947be7032",
+        "family": "rtd_parallel_class_trade"
+      }
+    },
+    {
+      "instance": "sgp_g11_p6_w12.cnf",
+      "g": 11,
+      "p": 6,
+      "w": 12,
+      "v": 66,
+      "symmetry_breaking": true,
+      "tier": "challenge",
+      "expected": "SAT",
+      "basis": [
+        "construction from Witt-Doerring, A Constructive Frontier for the Social Golfer Problem (2026), doi:10.5281/zenodo.23022671"
+      ],
+      "vars": 85932,
+      "clauses": 580052,
+      "cnf_xz_bytes": 690560,
+      "witness": {
+        "source": "frontier-certificates.jsonl.gz",
+        "certificate_weeks": 12,
+        "schedule_sha256": "ee17847cfb2f0f747f7286607c088b4e23de9478c8b37d452c72eddbaf2b3f4f",
+        "family": "rtd_parallel_class_trade"
+      }
+    },
+    {
+      "instance": "sgp_g13_p7_w14.cnf",
+      "g": 13,
+      "p": 7,
+      "w": 14,
+      "v": 91,
+      "symmetry_breaking": true,
+      "tier": "challenge",
+      "expected": "SAT",
+      "basis": [
+        "construction from Witt-Doerring, A Constructive Frontier for the Social Golfer Problem (2026), doi:10.5281/zenodo.23022671"
+      ],
+      "vars": 188552,
+      "clauses": 1463345,
+      "cnf_xz_bytes": 1734804,
+      "witness": {
+        "source": "frontier-certificates.jsonl.gz",
+        "certificate_weeks": 14,
+        "schedule_sha256": "f9f2e5c5eba681bc302da9fd8c638ecb1b5a25bf90207ec2f44e99957e7321db",
+        "family": "rtd_parallel_class_trade"
+      }
+    },
+    {
+      "instance": "sgp_g10_p10_w11.cnf",
+      "g": 10,
+      "p": 10,
+      "w": 11,
+      "v": 100,
+      "symmetry_breaking": true,
+      "tier": "challenge",
+      "expected": "UNSAT",
+      "basis": [
+        "no projective plane of order 10 (Lam, Thiel & Swiercz, Canad. J. Math. 41 (1989) 1117-1123, doi:10.4153/CJM-1989-049-4)"
+      ],
+      "vars": 174350,
+      "clauses": 1095230,
+      "cnf_xz_bytes": 973232
+    },
+    {
+      "instance": "sgp_g6_p5_w7.cnf",
+      "g": 6,
+      "p": 5,
+      "w": 7,
+      "v": 30,
+      "symmetry_breaking": true,
+      "tier": "open",
+      "expected": "UNKNOWN",
+      "basis": [
+        "open: the best known schedule has w-1 weeks and the frontier literature audit (cutoff 2026-07-25) located no nonexistence proof for w weeks"
+      ],
+      "vars": 10395,
+      "clauses": 44043,
+      "cnf_xz_bytes": 69432,
+      "best_construction_weeks": 6
+    },
+    {
+      "instance": "sgp_g7_p5_w8.cnf",
+      "g": 7,
+      "p": 5,
+      "w": 8,
+      "v": 35,
+      "symmetry_breaking": true,
+      "tier": "open",
+      "expected": "UNKNOWN",
+      "basis": [
+        "open: the best known schedule has w-1 weeks and the frontier literature audit (cutoff 2026-07-25) located no nonexistence proof for w weeks"
+      ],
+      "vars": 16240,
+      "clauses": 76916,
+      "cnf_xz_bytes": 120984,
+      "best_construction_weeks": 7
+    },
+    {
+      "instance": "sgp_g9_p5_w11.cnf",
+      "g": 9,
+      "p": 5,
+      "w": 11,
+      "v": 45,
+      "symmetry_breaking": true,
+      "tier": "open",
+      "expected": "UNKNOWN",
+      "basis": [
+        "open: the best known schedule has w-1 weeks and the frontier literature audit (cutoff 2026-07-25) located no nonexistence proof for w weeks"
+      ],
+      "vars": 37125,
+      "clauses": 218372,
+      "cnf_xz_bytes": 278128,
+      "best_construction_weeks": 10
+    },
+    {
+      "instance": "sgp_g10_p10_w5.cnf",
+      "g": 10,
+      "p": 10,
+      "w": 5,
+      "v": 100,
+      "symmetry_breaking": true,
+      "tier": "open",
+      "expected": "UNKNOWN",
+      "basis": [
+        "open: the best known schedule has w-1 weeks and the frontier literature audit (cutoff 2026-07-25) located no nonexistence proof for w weeks",
+        "an orthogonal pair of Latin squares of order 10 (Bose, Shrikhande & Parker 1960); three MOLS of order 10 are open"
+      ],
+      "vars": 79250,
+      "clauses": 423620,
+      "cnf_xz_bytes": 420400,
+      "best_construction_weeks": 4
+    }
+  ]
+}

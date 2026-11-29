@@ -1,0 +1,32 @@
+{
+  "problem": "social-golfer",
+  "encoding_version": "1.0.0",
+  "parameters": {
+    "g": 10,
+    "p": 10,
+    "w": 4,
+    "v": 100
+  },
+  "symmetry_breaking": true,
+  "num_vars": 63400,
+  "variables": {
+    "x": {
+      "meaning": "golfer i plays in group j in week k",
+      "formula": "1 + (k*v + i)*g + j",
+      "first": 1,
+      "count": 4000
+    },
+    "m": {
+      "meaning": "golfers a<b share a group in week k",
+      "formula": "m_first + pair(a,b)*w + k, pair(a,b) = a*v - a*(a+1)/2 + (b-a-1)",
+      "first": 4001,
+      "count": 19800
+    },
+    "s": {
+      "meaning": "sequential counter of (week k, group j): at least c+1 of golfers 0..i present",
+      "formula": "s_first + (k*g + j)*(v-1)*p + i*p + c",
+      "first": 23801,
+      "count": 39600
+    }
+  }
+}

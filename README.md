@@ -1,10 +1,10 @@
 # SAT Benchmarks
 
-A curated, **four-format** (**AIGER `.aig.xz`**, **DIMACS `.cnf.xz`**, **CryptoMiniSat `.xcnf.xz`**, and **DIMACS-ANF `.anf.xz`**) suite of **99 benchmark collections** (`benchmarks/<category>/<name>/`) spanning cryptography, number theory, algebra, geometry, circuits & hardware, electronic design automation (EDA), combinatorics, planning, random phase transitions, automata & Busy Beaver computability, and SAT Competition archives — each with verified ground-truth verdicts, multi-solver baselines, and bespoke vector diagrams.
+A curated, **four-format** (**AIGER `.aig.xz`**, **DIMACS `.cnf.xz`**, **CryptoMiniSat `.xcnf.xz`**, and **DIMACS-ANF `.anf.xz`**) suite of **100 benchmark collections** (`benchmarks/<category>/<name>/`) spanning cryptography, number theory, algebra, geometry, circuits & hardware, electronic design automation (EDA), combinatorics, planning, random phase transitions, automata & Busy Beaver computability, and SAT Competition archives — each with verified ground-truth verdicts, multi-solver baselines, and bespoke vector diagrams.
 
-## Benchmark Collections (99 Collections)
+## Benchmark Collections (100 Collections)
 
-Browse by domain: [Cryptography (4)](#cryptography-4) · [Number-Theoretic (7)](#number-theoretic-7) · [Algebraic (20)](#algebraic-20) · [Geometric (11)](#geometric-11) · [Circuits & Hardware (13)](#circuits--hardware-13) · [Electronic Design Automation (EDA) (5)](#electronic-design-automation-eda-5) · [Combinatorial (15)](#combinatorial-15) · [Planning & Puzzles (5)](#planning--puzzles-5) · [Random & Phase-Transition (9)](#random--phase-transition-9) · [Automata & Computability (3)](#automata--computability-3) · [Competition & Multi-Domain Suites (7)](#competition--multi-domain-suites-7)
+Browse by domain: [Cryptography (4)](#cryptography-4) · [Number-Theoretic (7)](#number-theoretic-7) · [Algebraic (20)](#algebraic-20) · [Geometric (11)](#geometric-11) · [Circuits & Hardware (13)](#circuits--hardware-13) · [Electronic Design Automation (EDA) (5)](#electronic-design-automation-eda-5) · [Combinatorial (16)](#combinatorial-16) · [Planning & Puzzles (5)](#planning--puzzles-5) · [Random & Phase-Transition (9)](#random--phase-transition-9) · [Automata & Computability (3)](#automata--computability-3) · [Competition & Multi-Domain Suites (7)](#competition--multi-domain-suites-7)
 
 ### Cryptography (4)
 
@@ -378,7 +378,7 @@ Browse by domain: [Cryptography (4)](#cryptography-4) · [Number-Theoretic (7)](
   </tr>
 </table>
 
-### Combinatorial (15)
+### Combinatorial (16)
 
 <table width="100%" cellpadding="12" cellspacing="0">
   <tr>
@@ -454,6 +454,11 @@ Browse by domain: [Cryptography (4)](#cryptography-4) · [Number-Theoretic (7)](
       <sub><code>satlib-sw-gcp</code></sub>
     </td>
     <td width="25%" align="center" valign="top">
+      <a href="benchmarks/combinatorial/social-golfer/README.md"><img src="benchmarks/combinatorial/social-golfer/diagram.svg" width="230" alt="Social Golfer Problem — SGP(g, p, w) Decision Instances"></a><br><br>
+      <a href="benchmarks/combinatorial/social-golfer/README.md"><b>Social Golfer Problem — SGP(<i>g</i>, <i>p</i>, <i>w</i>) Decision Instances</b></a><br>
+      <sub><code>social-golfer</code></sub>
+    </td>
+    <td width="25%" align="center" valign="top">
       <a href="benchmarks/combinatorial/zed-adversarial-hub/README.md"><img src="benchmarks/combinatorial/zed-adversarial-hub/diagram.svg" width="230" alt="Adversarial Bit-Vector Hub Arithmetic Disjunction Circuits"></a><br><br>
       <a href="benchmarks/combinatorial/zed-adversarial-hub/README.md"><b>Adversarial Bit-Vector Hub Arithmetic Disjunction Circuits</b></a><br>
       <sub><code>zed-adversarial-hub</code></sub>
@@ -463,7 +468,6 @@ Browse by domain: [Cryptography (4)](#cryptography-4) · [Number-Theoretic (7)](
       <a href="benchmarks/combinatorial/zed-adversarial-php/README.md"><b>Adversarial Scaled AIGER Pigeonhole Principle Circuits</b></a><br>
       <sub><code>zed-adversarial-php</code></sub>
     </td>
-    <td width="25%" align="center" valign="top"></td>
   </tr>
 </table>
 
@@ -633,17 +637,17 @@ Browse by domain: [Cryptography (4)](#cryptography-4) · [Number-Theoretic (7)](
 
 ## Uniform Collection Layout
 
-Every collection lives under `benchmarks/<category>/<collection>/` across 11 logical domains (95 SAT collections totaling **1,185 instances** and **4,732 compressed SAT files** across 4 formats, 2 MATA NFA collections totaling **174 `.mata.xz` files**, and 2 URI-manifest archives indexing 25 years of SAT Competition & SATLIB corpora) with **zero** benchmark files at collection root:
+Every collection lives under `benchmarks/<category>/<collection>/` across 11 logical domains (96 SAT collections totaling **1,225 instances** and **4,892 compressed SAT files** across 4 formats, 2 MATA NFA collections totaling **174 `.mata.xz` files**, and 2 URI-manifest archives indexing 25 years of SAT Competition & SATLIB corpora) with **zero** benchmark files at collection root:
 
-- **`README.md`** — Uniform 6-section page layout across all **99 / 99** collections: hero `diagram.svg` figure immediately below the title, followed by `## Provenance & Credit` (with `- **Recommended by:**` last when present), `## Problem Description`, `## Corpus & Data Sizes`, `## Benchmark Results` (Frobenius 1C, [CaDiCaL](https://github.com/arminbiere/cadical) 3.1.0, [CryptoMiniSat](https://github.com/msoos/cryptominisat) 5.18.0, [dense-solver](https://github.com/libdense/dense-solver) 0.0.4, [Kissat](https://github.com/arminbiere/kissat) 4.0.4, plus [`cake_lpr`](https://github.com/tanyongkiam/cake_lpr) / [`lrat-check`](https://github.com/marijnheule/drat-trim) certification), `## Phase-Transition & Structural Analysis` (or `## Automata Structural Analysis`), and `## References`.
-- **`diagram.svg`** + **`src/gen_diagram.py`** — Reproducible bespoke vector illustration across all **99 / 99** collections, generated directly from real benchmark instances or problem geometry.
-- **`expected.tsv`** — Top-level 2-column ground-truth verdict manifest (`<instance_without_.xz>\t<SAT|UNSAT|UNKNOWN>`, no header, sorted alphabetically by instance name) across **98 / 99** collections (**21,584 rows**: `8,700 SAT / 6,234 UNSAT / 6,650 UNKNOWN`), covering 1-to-1 every file in `*-orig/` (flat relative POSIX paths such as `sortnet_n11_d7.cnf`, `bar.aig`, `aes256_r14_k256_dual_sat.xcnf`, `ARI056_1.mata`, plus `<hash>.cnf` entries for URI-only instance corpora and complementation verdicts for MATA NFAs), programmatically validated by [`src/verify_expected.py`](src/verify_expected.py).
+- **`README.md`** — Uniform 6-section page layout across all **100 / 100** collections: hero `diagram.svg` figure immediately below the title, followed by `## Provenance & Credit` (with `- **Recommended by:**` last when present), `## Problem Description`, `## Corpus & Data Sizes`, `## Benchmark Results` (Frobenius 1C, [CaDiCaL](https://github.com/arminbiere/cadical) 3.1.0, [CryptoMiniSat](https://github.com/msoos/cryptominisat) 5.18.0, [dense-solver](https://github.com/libdense/dense-solver) 0.0.4, [Kissat](https://github.com/arminbiere/kissat) 4.0.4, plus [`cake_lpr`](https://github.com/tanyongkiam/cake_lpr) / [`lrat-check`](https://github.com/marijnheule/drat-trim) certification), `## Phase-Transition & Structural Analysis` (or `## Automata Structural Analysis`), and `## References`.
+- **`diagram.svg`** + **`src/gen_diagram.py`** — Reproducible bespoke vector illustration across all **100 / 100** collections, generated directly from real benchmark instances or problem geometry.
+- **`expected.tsv`** — Top-level 2-column ground-truth verdict manifest (`<instance_without_.xz>\t<SAT|UNSAT|UNKNOWN>`, no header, sorted alphabetically by instance name) across **99 / 100** collections (**21,624 rows**: `8,726 SAT / 6,244 UNSAT / 6,654 UNKNOWN`), covering 1-to-1 every file in `*-orig/` (flat relative POSIX paths such as `sortnet_n11_d7.cnf`, `bar.aig`, `aes256_r14_k256_dual_sat.xcnf`, `ARI056_1.mata`, plus `<hash>.cnf` entries for URI-only instance corpora and complementation verdicts for MATA NFAs), programmatically validated by [`src/verify_expected.py`](src/verify_expected.py).
 - **`<orig-fmt>-orig/`** — Native original compressed files directly inside: `aig-orig/` (14 collections, 129 instances), `cnf-orig/` (80 collections, 1,046 instances), `xcnf-orig/` (1 collection, 10 instances), or `mata-orig/` (2 NFA collections, 174 automata).
 - **`<conv-fmt>-converted/`** — Exact lossless conversions for all remaining SAT formats directly inside (with any `> 95 MB` GitHub-limit omissions explicitly documented in `<collection>/format_exclusions.tsv` and validated by [`src/verify_expected.py`](src/verify_expected.py)):
-  - `aig-converted/` (or `aig-orig/`): **1,181 / 1,185** **Binary AIGER 1.9** (`L = 0`, `O = 1` combinational miter where `PO_0 = 1` iff SAT; `235.26 MB` total, verified via [Berkeley **ABC**](https://github.com/berkeley-abc/abc) `read_aiger` / binary AIGER 1.9 decode & witness simulation, `0` errors; 4 largest `guillochon-oeis-a067782-sortnet` files `> 95 MB` omitted per [`format_exclusions.tsv`](benchmarks/circuits-hardware/guillochon-oeis-a067782-sortnet/format_exclusions.tsv)).
-  - `cnf-converted/` (or `cnf-orig/`): **1,185 / 1,185** **DIMACS `.cnf.xz`** (`464.53 MB` total).
-  - `xcnf-converted/` (or `xcnf-orig/`): **1,185 / 1,185** **[CryptoMiniSat](https://github.com/msoos/cryptominisat) `.xcnf.xz`** (`412.53 MB` total, with complete $2^{k-1}$-clause XOR parity blocks collapsed losslessly to native `x l1 ... lk 0` lines).
-  - `anf-converted/`: **1,181 / 1,185** **DIMACS-ANF `.anf.xz`** (`420.25 MB` total, linear-size degree-$\le 2$ from `aig-orig/` and degree-$\le 3$ from `xcnf-orig/` / `xcnf-converted/`, generated via [`src/to_anf.py`](src/to_anf.py); same 4 `> 95 MB` `guillochon-oeis-a067782-sortnet` files omitted per [`format_exclusions.tsv`](benchmarks/circuits-hardware/guillochon-oeis-a067782-sortnet/format_exclusions.tsv)).
+  - `aig-converted/` (or `aig-orig/`): **1,221 / 1,225** **Binary AIGER 1.9** (`L = 0`, `O = 1` combinational miter where `PO_0 = 1` iff SAT; `244.79 MB` total, verified via [Berkeley **ABC**](https://github.com/berkeley-abc/abc) `read_aiger` / binary AIGER 1.9 decode & witness simulation, `0` errors; 4 largest `guillochon-oeis-a067782-sortnet` files `> 95 MB` omitted per [`format_exclusions.tsv`](benchmarks/circuits-hardware/guillochon-oeis-a067782-sortnet/format_exclusions.tsv)).
+  - `cnf-converted/` (or `cnf-orig/`): **1,225 / 1,225** **DIMACS `.cnf.xz`** (`471.29 MB` total).
+  - `xcnf-converted/` (or `xcnf-orig/`): **1,225 / 1,225** **[CryptoMiniSat](https://github.com/msoos/cryptominisat) `.xcnf.xz`** (`419.26 MB` total, with complete $2^{k-1}$-clause XOR parity blocks collapsed losslessly to native `x l1 ... lk 0` lines).
+  - `anf-converted/`: **1,221 / 1,225** **DIMACS-ANF `.anf.xz`** (`433.24 MB` total, linear-size degree-$\le 2$ from `aig-orig/` and degree-$\le 3$ from `xcnf-orig/` / `xcnf-converted/`, generated via [`src/to_anf.py`](src/to_anf.py); same 4 `> 95 MB` `guillochon-oeis-a067782-sortnet` files omitted per [`format_exclusions.tsv`](benchmarks/circuits-hardware/guillochon-oeis-a067782-sortnet/format_exclusions.tsv)).
 - **`src/`** — Standalone generator, exporter, fetcher, diagram, or converter source code (alongside repository-wide [`src/run_benchmarks.py`](src/run_benchmarks.py) + [`src/BENCHMARK_RUNNER.md`](src/BENCHMARK_RUNNER.md) for offline multi-solver compilation & parallel core-pinned benchmarking, [`src/to_anf.py`](src/to_anf.py), [`src/analyze_benchmarks.py`](src/analyze_benchmarks.py), and [`src/verify_expected.py`](src/verify_expected.py)).
 
 ## Highlighted Solver Summary
@@ -831,7 +835,7 @@ Every collection lives under `benchmarks/<category>/<collection>/` across 11 log
 <!-- BEGIN_STRUCTURAL_ANALYSIS -->
 ## Cross-Collection Phase-Transition & Structural Profile
 
-*Auto-generated across all **1,185 committed SAT instances** spanning **95 SAT collections** (all four formats: 1,185 `.cnf.xz`, 1,181 `.aig.xz`, 1,185 `.xcnf.xz`, 1,181 `.anf.xz` = **4,732** compressed files) by [`src/analyze_benchmarks.py`](src/analyze_benchmarks.py). Each row summarizes where the collection sits relative to the clause-length-weighted critical threshold $\rho_{\mathrm{crit}} = \frac{1}{n}\sum_k m_k / \alpha_c(k)$ (`Under` $<0.90\times$, `Near-crit` $0.90\text{--}1.10\times$, `Over` $>1.10\times$), Gent–Walsh constrainedness $\kappa$, clause geometry ($\bar{k}$, `%Bin`, `%Horn`), variable-degree skew (`Deg CV`), extracted XOR parity blocks, and total ANF equations.*
+*Auto-generated across all **1,225 committed SAT instances** spanning **96 SAT collections** (all four formats: 1,225 `.cnf.xz`, 1,221 `.aig.xz`, 1,225 `.xcnf.xz`, 1,221 `.anf.xz` = **4,892** compressed files) by [`src/analyze_benchmarks.py`](src/analyze_benchmarks.py). Each row summarizes where the collection sits relative to the clause-length-weighted critical threshold $\rho_{\mathrm{crit}} = \frac{1}{n}\sum_k m_k / \alpha_c(k)$ (`Under` $<0.90\times$, `Near-crit` $0.90\text{--}1.10\times$, `Over` $>1.10\times$), Gent–Walsh constrainedness $\kappa$, clause geometry ($\bar{k}$, `%Bin`, `%Horn`), variable-degree skew (`Deg CV`), extracted XOR parity blocks, and total ANF equations.*
 
 | Collection | Inst | Med $\alpha$ | Med $\alpha_c^{\mathrm{eff}}$ | Med $\rho_{\mathrm{crit}}$ [Min–Max] | Regime Split (U/N/O) | Med $\kappa$ | Med $\bar{k}$ | Bin% | Horn% | Deg CV | XORs | ANF Eqs |
 |---|---:|---:|---:|---:|:---:|---:|---:|---:|---:|---:|---:|---:|
@@ -924,6 +928,7 @@ Every collection lives under `benchmarks/<category>/<collection>/` across 11 log
 | [`satlib-sw-gcp/`](benchmarks/combinatorial/satlib-sw-gcp/README.md) | 5 | 6.20 | 1.03 | **6.01x** [6.01x–6.01x] | 0 / 0 / 5 | 2.50 | 2.10 | 97% | 97% | 0.07 | 0 | 16,500 |
 | [`sha256-64r-nonce-scaling/`](benchmarks/cryptography/sha256-64r-nonce-scaling/README.md) | 32 | 6.41 | 5.60 | **1.14x** [1.14x–116x] | 0 / 0 / 32 | 0.92 | 3.53 | 2% | 50% | 0.64 | 720,860 | 2,874,038 |
 | [`sha256-preimage/`](benchmarks/cryptography/sha256-preimage/README.md) | 5 | 6.50 | 5.58 | **1.16x** [1.16x–1.23x] | 0 / 0 / 5 | 0.94 | 3.52 | 2% | 50% | 0.65 | 77,329 | 309,573 |
+| [`social-golfer/`](benchmarks/combinatorial/social-golfer/README.md) | 40 | 4.34 | 1.69 | **2.50x** [1.89x–4.33x] | 0 / 0 / 40 | 1.27 | 2.54 | 47% | 100% | 1.09 | 0 | 5,997,494 |
 | [`tseitin-expanders/`](benchmarks/algebraic/tseitin-expanders/README.md) | 4 | 3.60 | 4.98 | **0.72x** [0.72x–0.72x] | 4 / 0 / 0 | 0.70 | 3.67 | 0% | 56% | 0.26 | 880 | 880 |
 | [`vlsat-2/`](benchmarks/circuits-hardware/vlsat-2/README.md) | 10 | 15.52 | 1.00 | **15.5x** [13.7x–22.2x] | 0 / 0 / 10 | 6.42 | 2.04 | 100% | 100% | 0.33 | 0 | 140,639 |
 | [`vzhn-sat-inv-matrix-int/`](benchmarks/algebraic/vzhn-sat-inv-matrix-int/README.md) | 11 | 6.75 | 5.98 | **1.13x** [1.11x–1.25x] | 0 / 0 / 11 | 0.96 | 3.54 | 0% | 48% | 1.43 | 349,168 | 2,450,232 |
