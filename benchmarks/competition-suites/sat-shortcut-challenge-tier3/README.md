@@ -22,7 +22,7 @@
 - **`aig-converted/`** — 25 exact **Binary AIGER 1.9 `.aig.xz`** conversions (232.1 KB, verified via [Berkeley ABC](https://github.com/berkeley-abc/abc) `read_aiger`).
 - **`xcnf-converted/`** — 25 lossless **[CryptoMiniSat](https://github.com/msoos/cryptominisat) `.xcnf.xz`** conversions (228.9 KB, `0` extracted native XOR parity clauses).
 - **`anf-converted/`** — 25 lossless linear-size **DIMACS-ANF `.anf.xz`** conversions (415.2 KB, generated via [`../../../src/to_anf.py`](../../../src/to_anf.py)).
-- **[`expected.tsv`](expected.tsv)** — Ground-truth verdict manifest for all 25 instances (**15 SAT / 2 UNSAT / 8 UNKNOWN**).
+- **[`expected.tsv`](expected.tsv)** — Ground-truth verdict manifest for all 25 instances (**15 SAT / 10 UNSAT / 0 UNKNOWN**; all 8 previously open $n = 350\text{--}500$ instances were proven **UNSAT** with independently verified LRAT proofs in the 8C+GPU run below).
 - **`results/`** — Upstream Tier-3 manifest and baseline logs ([`MANIFEST-tier3.sha256`](results/MANIFEST-tier3.sha256), [`TIER3-BASELINE.md`](results/TIER3-BASELINE.md), [`tier3-kissat.tsv`](results/tier3-kissat.tsv), [`TIER3-LOCALSEARCH.md`](results/TIER3-LOCALSEARCH.md)).
 - **`src/`** — Upstream Tier-3 generator and baseline scripts (`gen.py`, `tier3.py`, `tier3_baseline.py`, `probsat.c`, `cnf2aig.py`, `cnf2xcnf.py`).
 
@@ -32,7 +32,7 @@
 | **Binary AIGER 1.9** | `aig-converted/` | 25 | Inputs: 300–500; ANDs: 3,825–6,386 | 232.1 KB |
 | **[CryptoMiniSat](https://github.com/msoos/cryptominisat) XCNF** | `xcnf-converted/` | 25 | Native XOR clauses total: 0 | 228.9 KB |
 | **DIMACS-ANF** | `anf-converted/` | 25 | Vars: 300–500; Eqs: 1,278–2,130 (deg ≤ 3) | 415.2 KB |
-| **Total (4 Formats, Status: 15 SAT / 2 UNSAT / 8 Unsolved >300 s, exp. UNSAT)** | | **100** | | **1.08 MB** |
+| **Total (4 Formats, Status: 15 SAT / 10 UNSAT)** | | **100** | | **1.08 MB** |
 
 ## Benchmark Results
 
@@ -46,28 +46,45 @@
 | `random3sat_n300_s3` | SAT | **22.78 ms** | 1,132.77 ms | 274.36 ms | 4,519.27 ms | 2,035.60 ms |
 | `random3sat_n300_s4` | SAT | **58.96 ms** | 2,870.13 ms | 3,306.37 ms | 169.24 s | 5,071.20 ms |
 | `random3sat_n300_s5` | UNSAT | 34.62 s | 59.43 s | 155.05 s | 106.57 s | **31.68 s** |
-| `random3sat_n350_s1` | TIMEOUT | >300 s | >300 s | >300 s | >300 s | >300 s |
-| `random3sat_n350_s2` | TIMEOUT | >300 s | >300 s | >300 s | >300 s | >300 s |
+| `random3sat_n350_s1` | UNSAT | >300 s | >300 s | >300 s | >300 s | >300 s |
+| `random3sat_n350_s2` | UNSAT | >300 s | >300 s | >300 s | >300 s | >300 s |
 | `random3sat_n350_s3` | SAT | **60.57 ms** | 1,263.10 ms | 147.30 ms | >300 s | 819.77 ms |
-| `random3sat_n350_s4` | TIMEOUT | >300 s | >300 s | >300 s | >300 s | >300 s |
-| `random3sat_n350_s5` | TIMEOUT | >300 s | >300 s | >300 s | >300 s | >300 s |
+| `random3sat_n350_s4` | UNSAT | >300 s | >300 s | >300 s | >300 s | >300 s |
+| `random3sat_n350_s5` | UNSAT | >300 s | >300 s | >300 s | >300 s | >300 s |
 | `random3sat_n400_s1` | SAT | **65.45 ms** | 1,530.80 ms | 2,458.20 ms | >300 s | 15.33 s |
 | `random3sat_n400_s2` | SAT | **63.22 ms** | 1,113.44 ms | 76.22 s | >300 s | 1,953.61 ms |
 | `random3sat_n400_s3` | SAT | **74.14 ms** | 975.86 ms | 91.51 s | >300 s | 2,510.80 ms |
-| `random3sat_n400_s4` | TIMEOUT | >300 s | >300 s | >300 s | >300 s | >300 s |
+| `random3sat_n400_s4` | UNSAT | >300 s | >300 s | >300 s | >300 s | >300 s |
 | `random3sat_n400_s5` | SAT | **63.00 ms** | 1,024.97 ms | 87.88 s | >300 s | 5,264.40 ms |
 | `random3sat_n450_s1` | SAT | **66.51 ms** | 5,592.71 ms | >300 s | >300 s | 58.86 s |
 | `random3sat_n450_s2` | SAT | **68.11 ms** | 4,614.17 ms | >300 s | >300 s | 3,532.69 ms |
-| `random3sat_n450_s3` | TIMEOUT | >300 s | >300 s | >300 s | >300 s | >300 s |
+| `random3sat_n450_s3` | UNSAT | >300 s | >300 s | >300 s | >300 s | >300 s |
 | `random3sat_n450_s4` | SAT | **67.97 ms** | 1,326.99 ms | 52.95 s | >300 s | 4,577.26 ms |
-| `random3sat_n450_s5` | TIMEOUT | >300 s | >300 s | >300 s | >300 s | >300 s |
+| `random3sat_n450_s5` | UNSAT | >300 s | >300 s | >300 s | >300 s | >300 s |
 | `random3sat_n500_s1` | SAT | **75.20 ms** | 953.54 ms | 239.74 s | >300 s | 48.68 s |
 | `random3sat_n500_s2` | SAT | **77.48 ms** | 1,450.93 ms | >300 s | >300 s | 9,599.65 ms |
-| `random3sat_n500_s3` | TIMEOUT | >300 s | >300 s | >300 s | >300 s | >300 s |
+| `random3sat_n500_s3` | UNSAT | >300 s | >300 s | >300 s | >300 s | >300 s |
 | `random3sat_n500_s4` | SAT | **84.66 ms** | 956.91 ms | >300 s | >300 s | 38.70 s |
 | `random3sat_n500_s5` | SAT | **78.12 ms** | 1,482.56 ms | >300 s | >300 s | 3,286.19 ms |
 | **Solved (25 files)** | — | **17 / 25**<br>*(highest)* | **17 / 25**<br>*(highest)* | 12 / 25<br>*(-5 worse)* | 5 / 25<br>*(-12 worse)* | **17 / 25**<br>*(highest)* |
 | **Total PAR-2** | — | **4,860.46 s**<br>*(fastest)* | 4,923.04 s<br>*(1.013x slower)* | 8,583.65 s<br>*(1.77x slower)* | 12,370.38 s<br>*(2.55x slower)* | 5,055.87 s<br>*(1.04x slower)* |
+
+### Full 25 / 25 Verified 8C+GPU Challenge Run ($T_{\max} = 600\text{ s}$)
+
+Running Frobenius (`taskset -c 0-7`, `--max-cores 8 --gpu --timeout 600`, strictly 1 task at a time on Ryzen 9 5950X + RTX 3050) solves **all 25 / 25** Tier-3 instances — proving all **8 previously open $n = 350\text{--}500$ instances UNSAT** (`15 SAT / 10 UNSAT / 0 TIMEOUT`) in **`625,250.18 ms` (`625.25 s`) total solve time**, with **25 / 25 independently verified certificates** (15/15 SAT models verified against 100% of raw CNF clauses; 9/10 UNSAT LRAT proofs verified by Frobenius, `lrat-check`, and `cake_lpr` `s VERIFIED UNSAT`; and the `88.07 GB` / `206,963,841`-step `random3sat_n500_s3.lrat` proof verified by both Frobenius 8C in `146.44 s` and independent C `lrat-check` in `1,418.23 s`):
+
+| UNSAT Instance | Verdict | Frobenius 8C+GPU Solve | LRAT Proof Size (`.lrat.xz`) | Proof Verification |
+|---|:---:|---:|---:|---|
+| `random3sat_n300_s1` | UNSAT | 469.45 ms | 11.45 MiB | Frobenius, `lrat-check`, `cake_lpr` **OK** |
+| `random3sat_n300_s5` | UNSAT | 536.64 ms | 14.02 MiB | Frobenius, `lrat-check`, `cake_lpr` **OK** |
+| `random3sat_n350_s1` | UNSAT | 3,319.20 ms | 110.34 MiB | Frobenius, `lrat-check`, `cake_lpr` **OK** |
+| `random3sat_n350_s2` | UNSAT | 3,201.00 ms | 107.34 MiB | Frobenius, `lrat-check`, `cake_lpr` **OK** |
+| `random3sat_n350_s4` | UNSAT | 2,449.07 ms | 77.25 MiB | Frobenius, `lrat-check`, `cake_lpr` **OK** |
+| `random3sat_n350_s5` | UNSAT | 2,649.54 ms | 83.33 MiB | Frobenius, `lrat-check`, `cake_lpr` **OK** |
+| `random3sat_n400_s4` | UNSAT | 14,211.88 ms | 435.17 MiB | Frobenius, `lrat-check`, `cake_lpr` **OK** |
+| `random3sat_n450_s3` | UNSAT | 87,300.15 ms | 2,502.71 MiB | Frobenius, `lrat-check`, `cake_lpr` **OK** |
+| `random3sat_n450_s5` | UNSAT | 47,234.42 ms | 1,231.69 MiB | Frobenius 8C (`5.46 s`), `lrat-check` (`93.2 s`), `cake_lpr` (`236.2 s`) **OK** |
+| `random3sat_n500_s3` | UNSAT | 463,829.81 ms | 13,929.39 MiB (`88.07 GB` raw) | Frobenius 8C (`146.4 s`), `lrat-check` (`1,418.2 s`) **OK** |
 
 ### Uncontended Solo-CCD Timings & Formally Verified UNSAT Proofs (`n = 300` UNSAT)
 

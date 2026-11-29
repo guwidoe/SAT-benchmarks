@@ -101,6 +101,10 @@ Designed by Keith Adler to separate detecting known polynomial-time structure fr
 | **Solved (47 files)** | — | **47 / 47**<br>*(highest)* | 45 / 47<br>*(-2 worse)* | 46 / 47<br>*(-1 worse)* | 45 / 47<br>*(-2 worse)* | 45 / 47<br>*(-2 worse)* |
 | **Total PAR-2** | — | **0.61 s**<br>*(fastest)* | 1,730.80 s<br>*(2,856.47x slower)* | 1,004.18 s<br>*(1,657.27x slower)* | 1,225.68 s<br>*(2,022.83x slower)* | 1,323.20 s<br>*(2,183.78x slower)* |
 
+### Full Verified 8C+GPU Challenge Run ($T_{\max} = 600\text{ s}$)
+
+Running Frobenius (`--max-cores 8 --gpu --timeout 600`, pinned `taskset -c 0-7`, 1 task at a time) across all 47 Tier-1 instances solves **47 / 47** (`13 SAT / 34 UNSAT`) in **`182.107 ms` total internal solve time** (`284.239 ms` wall), with **46 / 47** independently verified certificates (`13/13` SAT models against 100% of raw CNF clauses; `33/34` UNSAT LRAT proofs verified by Frobenius, `lrat-check`, and formally verified HOL4/CakeML `cake_lpr` `s VERIFIED UNSAT`; `cec_mult_10x10_arr_vs_wal` solves UNSAT in `10.680 ms` via algebraic miter equivalence without an LRAT proof emitter).
+
 <!-- BEGIN_STRUCTURAL_ANALYSIS -->
 ## Phase-Transition & Structural Analysis
 

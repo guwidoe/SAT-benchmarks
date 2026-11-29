@@ -42,34 +42,35 @@ Variable `p + 1` encodes message bit `p` (bit 0 = MSB of `W[0]`), and every sati
 ## Benchmark Results
 
 - **Upstream Reference Baseline ([`results/TIER4-BASELINE.md`](results/TIER4-BASELINE.md)):** Keith Adler's published [Kissat](https://github.com/arminbiere/kissat) 4.0.4 default baseline (`300 s` wall-clock timeout, 4-at-a-time on an 8-core Apple M3) solves **18 / 24** instances (all 12 `free64` instances in `0.09–1.20 s`, all 3 `r17` in `0.35–0.38 s`, and all 3 `r18` in `6.72–201.39 s`) and times out on all 6 `r19–r20` instances.
-- **Same-Machine 8C+GPU Run (`T_max = 600 s`):** Full per-instance verified timings and `tier4_check.py` preimage verification results will be populated immediately upon completion of the 10-minute 8C+GPU sweep.
+- **Same-Machine 8C+GPU Challenge Run ($T_{\max} = 600\text{ s}$):** Frobenius (`taskset -c 0-7`, `--max-cores 8 --gpu --timeout 600`, strictly 1 task at a time on Ryzen 9 5950X + RTX 3050) solves **17 / 24** instances (`17/17` verified against 100% of raw CNF clauses AND Keith Adler's upstream `src/tier4_check.py` preimage checker, `982.53 s` sum of solved times), solving `r18_free512` in `4.81–57.83 s` (`1.6×–17.3×` faster than Kissat on `s2`/`s3`) and hitting the 600 s cutoff on `r14_free64_s2` and all 6 `r19–r20` instances.
 
-| Instance | Verdict | [Kissat](https://github.com/arminbiere/kissat) 4.0.4 (Upstream M3, 300 s) |
-|---|:---:|---:|
-| `sha256_r13_free64_s1` | SAT | 0.09 s |
-| `sha256_r13_free64_s2` | SAT | 0.11 s |
-| `sha256_r13_free64_s3` | SAT | 0.09 s |
-| `sha256_r14_free64_s1` | SAT | 0.15 s |
-| `sha256_r14_free64_s2` | SAT | 0.11 s |
-| `sha256_r14_free64_s3` | SAT | 0.14 s |
-| `sha256_r15_free64_s1` | SAT | 0.87 s |
-| `sha256_r15_free64_s2` | SAT | 0.12 s |
-| `sha256_r15_free64_s3` | SAT | 1.10 s |
-| `sha256_r16_free64_s1` | SAT | 1.09 s |
-| `sha256_r16_free64_s2` | SAT | 1.20 s |
-| `sha256_r16_free64_s3` | SAT | 0.52 s |
-| `sha256_r17_free512_s1` | SAT | 0.38 s |
-| `sha256_r17_free512_s2` | SAT | 0.35 s |
-| `sha256_r17_free512_s3` | SAT | 0.38 s |
-| `sha256_r18_free512_s1` | SAT | 6.72 s |
-| `sha256_r18_free512_s2` | SAT | 201.39 s |
-| `sha256_r18_free512_s3` | SAT | 83.36 s |
-| `sha256_r19_free512_s1` | SAT | >300 s |
-| `sha256_r19_free512_s2` | SAT | >300 s |
-| `sha256_r19_free512_s3` | SAT | >300 s |
-| `sha256_r20_free512_s1` | SAT | >300 s |
-| `sha256_r20_free512_s2` | SAT | >300 s |
-| `sha256_r20_free512_s3` | SAT | >300 s |
+| Instance | Verdict | Frobenius 8C+GPU (600 s) | [Kissat](https://github.com/arminbiere/kissat) 4.0.4 (Upstream M3, 300 s) |
+|---|:---:|---:|---:|
+| `sha256_r13_free64_s1` | SAT | 107.71 ms | **90 ms** |
+| `sha256_r13_free64_s2` | SAT | **109.23 ms** | 110 ms |
+| `sha256_r13_free64_s3` | SAT | **78.99 ms** | 90 ms |
+| `sha256_r14_free64_s1` | SAT | **47.27 ms** | 150 ms |
+| `sha256_r14_free64_s2` | SAT | >600 s | **110 ms** |
+| `sha256_r14_free64_s3` | SAT | 63.69 s | **140 ms** |
+| `sha256_r15_free64_s1` | SAT | 27.47 s | **870 ms** |
+| `sha256_r15_free64_s2` | SAT | **52.47 ms** | 120 ms |
+| `sha256_r15_free64_s3` | SAT | 340.19 s | **1.10 s** |
+| `sha256_r16_free64_s1` | SAT | **311.62 ms** | 1.09 s |
+| `sha256_r16_free64_s2` | SAT | 229.03 s | **1.20 s** |
+| `sha256_r16_free64_s3` | SAT | 231.80 s | **520 ms** |
+| `sha256_r17_free512_s1` | SAT | **373.14 ms** | 380 ms |
+| `sha256_r17_free512_s2` | SAT | **334.07 ms** | 350 ms |
+| `sha256_r17_free512_s3` | SAT | **295.58 ms** | 380 ms |
+| `sha256_r18_free512_s1` | SAT | 57.83 s | **6.72 s** |
+| `sha256_r18_free512_s2` | SAT | **26.00 s** | 201.39 s |
+| `sha256_r18_free512_s3` | SAT | **4.81 s** | 83.36 s |
+| `sha256_r19_free512_s1` | SAT | >600 s | >300 s |
+| `sha256_r19_free512_s2` | SAT | >600 s | >300 s |
+| `sha256_r19_free512_s3` | SAT | >600 s | >300 s |
+| `sha256_r20_free512_s1` | SAT | >600 s | >300 s |
+| `sha256_r20_free512_s2` | SAT | >600 s | >300 s |
+| `sha256_r20_free512_s3` | SAT | >600 s | >300 s |
+| **Solved (24 files)** | — | 17 / 24 | **18 / 24** |
 
 <!-- BEGIN_STRUCTURAL_ANALYSIS -->
 ## Phase-Transition & Structural Analysis
